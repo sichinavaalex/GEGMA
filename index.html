@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEGMA</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GEGMA">
+<meta name="theme-color" content="#080C1E">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;700;900&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDECE7; --card:#FAF9F5; --white:#FFFFFF;
+  --line:#DCDAD2; --line2:#CBC7BC; --line3:#E9E6DD;
+  --ink:#23262E; --ink2:#3A3E48;
+  --dim:#5C6068; --dim2:#8A8E86; --dim3:#9A9E96;
+  --lapis:#3A5FA8; --lapisd:#26407A; --lapist:#EEF2FA; --lapist2:#DCE5F4;
+  --gold:#C9A96A; --gold2:#A98A4E; --goldt:#F3EDDF;
+  --green:#4E7A62; --greent:#E8F0EA;
+  --clay:#B2674A; --clayt:#F7EAE3;
+  --sh1:0 1px 2px rgba(35,38,46,.05);
+  --sh2:0 1px 2px rgba(35,38,46,.04), 0 10px 28px -16px rgba(35,38,46,.30);
+  --sh3:0 -2px 40px -8px rgba(35,38,46,.20);
+  --geo:"Noto Sans Georgian","Sylfaen",system-ui,sans-serif;
+  --dsp:"Noto Serif Georgian","Sylfaen",Georgia,serif;
+  --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
+  --e:cubic-bezier(.25,.9,.3,1);
+  --sp:cubic-bezier(.34,1.4,.44,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--geo);font-size:15px;line-height:1.5;
+  background:var(--paper);padding-bottom:86px;overscroll-behavior-y:none;min-height:100vh;
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(90% 50% at 15% -6%,rgba(58,95,168,.055),transparent 62%),
+   radial-gradient(70% 40% at 100% 4%,rgba(201,169,106,.075),transparent 58%)}
+.wrap{max-width:640px;margin:0 auto;padding:0 15px}
+button,input,select,textarea{font-family:inherit;color:inherit;font-size:15px}
+input,select{background:var(--white);border:1px solid var(--line);border-radius:11px;
+  padding:12px 13px;width:100%;transition:.1s;box-shadow:var(--sh1)}
+input:focus,select:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapist2)}
+input[type=number]{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums}
+::placeholder{color:var(--dim3)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim2) 50%),linear-gradient(135deg,var(--dim2) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+
+/* ===== card ===== */
+.g{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2)}
+.pad{padding:15px 16px}
+
+/* ===== logo ===== */
+.mark{width:34px;height:34px;flex:none;border-radius:8px;overflow:hidden;box-shadow:var(--sh1)}
+.mark.lg{width:76px;height:76px;border-radius:17px}
+.wordmark{font-family:var(--dsp);font-weight:700;letter-spacing:.30em;font-size:15px;color:var(--ink)}
+.wordmark.lg{font-size:26px;letter-spacing:.32em}
+
+/* ===== header ===== */
+header{padding:calc(14px + env(safe-area-inset-top)) 0 0}
+.htop{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.htop .who{flex:1;min-width:0}
+.htop .who b{display:block;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htop .who span{font-size:11.5px;color:var(--dim2)}
+.htop .av{width:36px;height:36px;border-radius:50%;flex:none;border:1px solid var(--line);background:var(--white);
+  display:grid;place-items:center;font-family:var(--dsp);font-weight:700;font-size:15px;color:var(--lapis);cursor:pointer;box-shadow:var(--sh1)}
+
+/* ===== countdown ===== */
+.cd{display:flex;gap:7px}
+.cd div{flex:1;text-align:center;padding:11px 4px;border-radius:12px;background:var(--goldt);border:1px solid rgba(201,169,106,.32)}
+.cd b{display:block;font-family:var(--mono);font-weight:300;font-size:26px;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1.1;color:var(--gold2)}
+.cd span{font-size:9.5px;color:var(--dim2);letter-spacing:.13em;text-transform:uppercase;font-family:var(--mono)}
+.cdlab{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--dim2);text-transform:uppercase;margin-bottom:9px;text-align:center}
+
+/* ===== ring ===== */
+.ringwrap{display:flex;align-items:center;gap:18px}
+.ring{width:110px;height:110px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-linecap:round}
+.ring .trk{stroke:var(--line3);stroke-width:9}
+.ring .fil{stroke:url(#rg);stroke-width:9;transition:stroke-dashoffset .4s var(--e)}
+.rcen{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.rcen b{font-family:var(--mono);font-weight:300;font-size:27px;letter-spacing:-.03em;display:block;line-height:1;color:var(--ink)}
+.rcen span{font-size:9px;color:var(--dim2);font-family:var(--mono);letter-spacing:.13em}
+.rside{flex:1;min-width:0}
+.rside .rl{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line3)}
+.rside .rl:last-child{border:0}
+.rside .rl span{color:var(--dim)}
+.rside .rl b{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* ===== meters ===== */
+.mhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.mhead b{font-weight:600;font-size:13.5px}
+.mhead .v{font-family:var(--mono);font-size:12.5px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.mhead .v em{font-style:normal;color:var(--ink);font-size:17px;font-weight:400}
+.bar{height:8px;border-radius:5px;background:var(--line3);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;transition:width .3s var(--e);background:var(--lapis)}
+.bar.gold i{background:var(--lapis)}
+.bar.over i{background:var(--clay)}
+.overnote{margin-top:12px;padding:12px 13px;border-radius:12px;font-size:12.5px;line-height:1.6;
+  background:var(--clayt);border:1px solid rgba(178,103,74,.26);color:#8A4B33}
+.overnote b{color:#6E3B27;font-weight:600}
+
+/* ===== nav ===== */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:rgba(237,236,231,.82);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:var(--sh3)}
+nav .in{max-width:640px;margin:0 auto;display:flex}
+nav button{flex:1;background:none;border:0;color:var(--dim2);font-size:10px;padding:10px 2px 12px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:5px;transition:color .12s;position:relative}
+nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s var(--sp)}
+nav button.sel{color:var(--ink)}
+nav button.sel svg{stroke:var(--lapis);transform:translateY(-1px) scale(1.05)}
+nav button.sel::before{content:"";position:absolute;top:0;width:24px;height:2px;border-radius:0 0 2px 2px;background:var(--lapis)}
+
+/* ===== sections ===== */
+section{display:none}
+section.sel{display:block;animation:rise .16s var(--e)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:var(--dsp);font-weight:700;font-size:16px;margin:24px 0 11px;display:flex;align-items:center;gap:11px;letter-spacing:-.01em}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2 .cnt{font-family:var(--mono);font-size:11px;color:var(--dim2);font-weight:400}
+.hint{font-size:12px;color:var(--dim2);margin:-4px 0 12px;line-height:1.6}
+.mb{margin-bottom:9px}
+
+/* ===== habit rows ===== */
+.hb{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:9px}
+.hb .ic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--white);font-size:17px;color:var(--dim)}
+.hb .t{flex:1;min-width:0}
+.hb .t b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t small{color:var(--dim2);font-size:11px;font-family:var(--mono)}
+.hb.done .t b{color:var(--dim)}
+.hb.done .ic{border-color:rgba(78,122,98,.4);background:var(--greent);color:var(--green)}
+.step{display:flex;align-items:center;gap:3px;flex:none}
+.step button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--white);
+  color:var(--dim);font-size:17px;line-height:1;cursor:pointer;transition:.1s var(--e);box-shadow:var(--sh1)}
+.step button:active{transform:scale(.88);background:var(--lapist);color:var(--lapis);border-color:var(--lapis)}
+.step .val{min-width:52px;text-align:center;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.step .val em{font-style:normal;color:var(--dim2);font-size:10.5px}
+.chk{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line2);background:var(--white);
+  cursor:pointer;flex:none;position:relative;transition:.13s var(--sp)}
+.chk:active{transform:scale(.88)}
+.chk.on{background:var(--green);border-color:var(--green)}
+.chk.on::after{content:"";position:absolute;left:11px;top:9px;width:8px;height:13px;
+  border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(38deg)}
+.hbar{height:4px;border-radius:3px;background:var(--line3);margin-top:7px;overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:3px;background:var(--lapis);transition:width .3s var(--e)}
+
+/* ===== water ===== */
+.glasses{display:flex;gap:5px;margin-top:12px}
+.glasses button{flex:1;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--white);
+  cursor:pointer;padding:0;transition:.13s var(--sp);box-shadow:var(--sh1)}
+.glasses button.on{border-color:var(--lapis);background:var(--lapis)}
+.glasses button:active{transform:scale(.86)}
+
+/* ===== chips / options ===== */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 11px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--white);border:1px solid var(--line);border-radius:20px;
+  padding:8px 14px;font-size:12.5px;color:var(--dim);cursor:pointer;transition:.11s var(--e);white-space:nowrap}
+.chips button.sel{background:var(--lapist);border-color:var(--lapis);color:var(--lapisd);font-weight:600}
+.sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:13px;cursor:pointer;
+  background:var(--white);border:1px solid var(--line);transition:.1s var(--e);text-align:left;box-shadow:var(--sh1)}
+.opt:active{transform:scale(.985)}
+.opt.on{background:var(--lapist);border-color:var(--lapis)}
+.opt .b{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex:none;position:relative;transition:.1s}
+.opt.on .b{background:var(--lapis);border-color:var(--lapis)}
+.opt.on .b::after{content:"";position:absolute;left:6px;top:4px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(38deg)}
+.opt .tx{flex:1;min-width:0}
+.opt .tx b{display:block;font-size:13.5px;font-weight:600}
+.opt .tx small{color:var(--dim2);font-size:11px}
+
+/* ===== buttons ===== */
+.btn{border:1px solid var(--line);border-radius:12px;padding:13px 17px;font-size:14px;font-weight:600;
+  cursor:pointer;width:100%;transition:transform .09s var(--e),box-shadow .14s;background:var(--white);box-shadow:var(--sh1)}
+.btn:active{transform:scale(.975)}
+.btn.au{background:var(--lapis);border-color:var(--lapis);color:#fff;box-shadow:0 6px 16px -8px rgba(58,95,168,.65)}
+.btn.gh{background:transparent;border-color:var(--line);color:var(--dim);box-shadow:none}
+.btn.sm{padding:10px 14px;font-size:13px;width:auto}
+.btn.dl{border-color:rgba(178,103,74,.35);color:var(--clay);background:var(--clayt);box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.f{display:flex;gap:8px;align-items:center}
+.f .btn{width:auto;flex:none}
+.lab{font-size:11.5px;color:var(--dim2);display:block;margin:0 0 6px}
+
+/* ===== switch ===== */
+.sw{width:48px;height:29px;border-radius:16px;border:1px solid var(--line2);background:var(--line3);
+  position:relative;cursor:pointer;flex:none;transition:.14s var(--e)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;
+  background:#fff;box-shadow:var(--sh1);transition:.16s var(--sp)}
+.sw.on{background:var(--lapis);border-color:var(--lapis)}
+.sw.on::after{left:24px}
+.swrow{display:flex;align-items:center;gap:13px;padding:13px 14px}
+.swrow .tx{flex:1}
+.swrow .tx b{display:block;font-size:14px;font-weight:600}
+.swrow .tx small{color:var(--dim2);font-size:11.5px}
+
+/* ===== food ===== */
+.fav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fcard{padding:12px 13px;text-align:left;cursor:pointer;transition:transform .09s var(--e)}
+.fcard:active{transform:scale(.97)}
+.fcard b{display:block;font-size:13.5px;font-weight:600;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard small{font-family:var(--mono);font-size:10.5px;color:var(--dim2);display:block}
+.fcard .z{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+.z1{background:var(--green)} .z2{background:var(--gold)} .z3{background:var(--clay)}
+.lrow{display:flex;align-items:center;gap:11px;padding:11px 13px;margin-bottom:7px}
+.lrow .t{flex:1;min-width:0}
+.lrow .t b{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .t small{color:var(--dim2);font-size:11px}
+.lrow .n{font-family:var(--mono);font-size:13px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.lrow .n em{font-style:normal;color:var(--dim2);font-size:10px;display:block}
+.lrow .x{background:none;border:0;color:var(--dim3);font-size:21px;line-height:1;padding:0 0 0 5px;cursor:pointer;flex:none}
+.lrow .x:active{color:var(--clay)}
+.empty{color:var(--dim2);font-size:12.5px;text-align:center;padding:24px 12px;
+  border:1px dashed var(--line2);border-radius:14px;line-height:1.6;background:rgba(255,255,255,.5)}
+
+/* ===== calendar ===== */
+.cnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cnav b{font-family:var(--dsp);font-size:16px;font-weight:700}
+.cnav button{border:1px solid var(--line);border-radius:10px;width:38px;height:38px;font-size:19px;
+  color:var(--dim);cursor:pointer;background:var(--white);line-height:1;box-shadow:var(--sh1)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{font-family:var(--mono);font-size:8.5px;color:var(--dim3);text-align:center;padding-bottom:4px;letter-spacing:.06em}
+.cal .d{aspect-ratio:1;border-radius:10px;background:var(--white);border:1px solid var(--line3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:transform .09s var(--e)}
+.cal .d:active{transform:scale(.88)}
+.cal .d span{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.cal .d i{width:4px;height:4px;border-radius:50%;background:transparent}
+.cal .d i.w{background:var(--lapis)}
+.cal .d.blank{background:none;border:0;cursor:default}
+.cal .d.full{border-color:rgba(78,122,98,.5);background:var(--greent)}
+.cal .d.full span{color:var(--green);font-weight:500}
+.cal .d.part{border-color:rgba(201,169,106,.5);background:var(--goldt)}
+.cal .d.part span{color:var(--gold2)}
+.cal .d.over{border-color:rgba(178,103,74,.45);background:var(--clayt)}
+.cal .d.over span{color:var(--clay)}
+.cal .d.now{outline:1.5px solid var(--lapis);outline-offset:1.5px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:13px;font-size:11px;color:var(--dim2);align-items:center}
+.leg em{font-style:normal;display:flex;align-items:center;gap:5px}
+.leg s{width:9px;height:9px;border-radius:3px;display:inline-block;text-decoration:none}
+
+/* ===== sheet ===== */
+.scrim{position:fixed;inset:0;background:rgba(35,38,46,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  z-index:50;opacity:0;pointer-events:none;transition:opacity .15s var(--e)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:640px;margin:0 auto;max-height:90vh;overflow-y:auto;
+  background:rgba(250,249,245,.96);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);
+  border-top:1px solid var(--line);border-radius:22px 22px 0 0;
+  padding:9px 17px calc(24px + env(safe-area-inset-bottom));
+  transform:translateY(112%);transition:transform .24s var(--e);box-shadow:0 -8px 44px -14px rgba(35,38,46,.34)}
+.sheet.on{transform:none}
+.grab{width:40px;height:4px;background:var(--line2);border-radius:2px;margin:0 auto 16px}
+.sheet h3{font-family:var(--dsp);font-size:19px;font-weight:700;margin:0 0 4px}
+.sheet .sub{color:var(--dim2);font-size:12px;font-family:var(--mono);margin-bottom:15px}
+.rr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line3);font-size:13.5px}
+.rr span{color:var(--dim)}
+.rr b{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--dim);line-height:1.7}
+.note b{color:var(--ink);font-weight:600}
+.warn{border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6;margin:12px 0}
+.warn.bad{background:var(--clayt);border:1px solid rgba(178,103,74,.26);color:#8A4B33}
+.warn.mid{background:var(--goldt);border:1px solid rgba(201,169,106,.3);color:#7A6231}
+.warn.ok{background:var(--greent);border:1px solid rgba(78,122,98,.28);color:#39604B}
+.warn b{font-weight:700}
+
+/* ===== result ===== */
+.res{border-radius:13px;padding:14px;text-align:center;background:var(--white);border:1px solid var(--line);box-shadow:var(--sh1)}
+.res b{font-family:var(--mono);font-weight:300;font-size:26px;display:block;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.res span{font-size:11px;color:var(--dim2)}
+.res.g2 b{color:var(--green)} .res.y2 b{color:var(--gold2)} .res.c2 b{color:var(--lapis)} .res.m2 b{color:var(--lapisd)}
+
+/* ===== onboarding ===== */
+#ob{position:fixed;inset:0;z-index:80;background:var(--paper);display:none;overflow-y:auto}
+#ob.on{display:block}
+#ob::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(85% 45% at 18% -4%,rgba(58,95,168,.075),transparent 62%),
+   radial-gradient(65% 38% at 100% 6%,rgba(201,169,106,.10),transparent 58%)}
+.obin{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom))}
+.prog{display:flex;gap:4px;margin-bottom:26px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:.2s var(--e)}
+.prog i.on{background:var(--lapis)}
+.step-t{font-family:var(--dsp);font-size:24px;font-weight:700;line-height:1.3;margin:0 0 8px;letter-spacing:-.015em}
+.step-s{color:var(--dim);font-size:13.5px;line-height:1.65;margin:0 0 22px}
+.obnav{position:fixed;bottom:0;left:0;right:0;padding:14px 20px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(237,236,231,0),rgba(237,236,231,.96) 42%);z-index:81}
+.obnav .in{max-width:520px;margin:0 auto;display:flex;gap:9px}
+.hero{text-align:center;padding:20px 0 26px}
+.eb{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--dim2);text-transform:uppercase;margin-bottom:9px}
+.fade{animation:fd .18s var(--e)}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:70;
+  background:var(--ink);color:var(--paper);border-radius:12px;padding:11px 18px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.16s var(--e);box-shadow:0 10px 30px -12px rgba(35,38,46,.55)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= DARK THEME ================= */
+html[data-theme="dark"]{
+  --paper:#171A21; --card:#1F232B; --white:#252A33;
+  --line:#333944; --line2:#434B59; --line3:#2B313A;
+  --ink:#ECEAE4; --ink2:#C9CCD2;
+  --dim:#A6ABB5; --dim2:#868C97; --dim3:#6B7280;
+  --lapis:#7C9CE2; --lapisd:#A8C0F0; --lapist:#222B40; --lapist2:#2B3653;
+  --gold:#D9BE85; --gold2:#E9D2A2; --goldt:#2C271C;
+  --green:#6FAA8B; --greent:#1D2B24;
+  --clay:#D28A6A; --clayt:#2E2119;
+  --sh1:0 1px 2px rgba(0,0,0,.32);
+  --sh2:0 1px 2px rgba(0,0,0,.28), 0 10px 28px -16px rgba(0,0,0,.8);
+  --sh3:0 -2px 40px -8px rgba(0,0,0,.6);
+}
+html[data-theme="dark"] body::before{
+  background:radial-gradient(90% 50% at 15% -6%,rgba(124,156,226,.10),transparent 62%),
+   radial-gradient(70% 40% at 100% 4%,rgba(217,190,133,.09),transparent 58%)}
+html[data-theme="dark"] nav{background:rgba(23,26,33,.84)}
+html[data-theme="dark"] .sheet{background:rgba(31,35,43,.97)}
+html[data-theme="dark"] .scrim{background:rgba(0,0,0,.5)}
+html[data-theme="dark"] .btn.au{color:#141922}
+html[data-theme="dark"] .chk.on::after{border-color:#12201A}
+html[data-theme="dark"] .opt.on .b::after{border-color:#141922}
+html[data-theme="dark"] .toast{background:var(--white);color:var(--ink);border:1px solid var(--line2)}
+html[data-theme="dark"] .empty{background:rgba(255,255,255,.02)}
+html[data-theme="dark"] .warn.bad{color:#F0B79A}
+html[data-theme="dark"] .warn.mid{color:#E7CF9C}
+html[data-theme="dark"] .warn.ok{color:#9FD3B6}
+html[data-theme="dark"] .overnote{color:#F0B79A}
+html[data-theme="dark"] .overnote b{color:#FFD2BC}
+html[data-theme="dark"] .obnav{background:linear-gradient(180deg,rgba(23,26,33,0),rgba(23,26,33,.96) 42%)}
+html,body{transition:background-color .2s var(--e)}
+
+/* ================= ICONS ================= */
+.ic svg,.tic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--white);color:var(--dim)}
+
+/* ================= TRAINING PAGE ================= */
+.exgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.excard{padding:0;overflow:hidden;cursor:pointer;text-align:left;transition:transform .09s var(--e)}
+.excard:active{transform:scale(.975)}
+.exfig{height:104px;background:linear-gradient(170deg,var(--lapist),transparent 70%);
+  border-bottom:1px solid var(--line3);display:block;width:100%}
+.exmeta{padding:10px 12px 12px}
+.exmeta b{display:block;font-size:13.5px;font-weight:600;margin-bottom:3px}
+.exmeta small{font-size:10.5px;color:var(--dim2);font-family:var(--mono);letter-spacing:.03em}
+.lvl{display:inline-flex;gap:2.5px;vertical-align:1px;margin-left:6px}
+.lvl i{width:4px;height:4px;border-radius:50%;background:var(--line2)}
+.lvl i.on{background:var(--gold)}
+
+.stylecard{padding:14px 15px;margin-bottom:9px;cursor:pointer;transition:transform .09s var(--e)}
+.stylecard:active{transform:scale(.985)}
+.stylecard.on{border-color:var(--lapis);background:var(--lapist)}
+.sthead{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.sthead b{font-family:var(--dsp);font-size:15.5px;font-weight:700;flex:1}
+.stbadge{font-family:var(--mono);font-size:10px;color:var(--dim2);border:1px solid var(--line);
+  border-radius:20px;padding:3px 9px;white-space:nowrap}
+.stdesc{font-size:12.5px;color:var(--dim);line-height:1.6}
+.stdays{display:flex;gap:4px;margin-top:10px}
+.stdays i{flex:1;height:22px;border-radius:6px;background:var(--line3);display:grid;place-items:center;
+  font-family:var(--mono);font-size:9px;color:var(--dim3);font-style:normal}
+.stdays i.on{background:var(--lapis);color:#fff}
+
+/* exercise detail sheet */
+.figbox{border:1px solid var(--line);border-radius:14px;background:var(--lapist);margin-bottom:14px;overflow:hidden}
+.figbox svg{display:block;width:100%;height:180px}
+.steps{counter-reset:st}
+.steps li{list-style:none;position:relative;padding:0 0 12px 34px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;
+  width:23px;height:23px;border-radius:50%;background:var(--lapis);color:#fff;
+  font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+.mist li{list-style:none;position:relative;padding:0 0 10px 24px;font-size:13px;line-height:1.6;color:var(--dim)}
+.mist li::before{content:"";position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:2px;
+  background:var(--clay);transform:rotate(45deg)}
+.musc{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.musc span{font-size:11.5px;background:var(--goldt);border:1px solid rgba(201,169,106,.3);
+  color:var(--gold2);border-radius:20px;padding:5px 11px}
+html[data-theme="dark"] .musc span{color:var(--gold)}
+.thsel{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.thsel button{padding:13px 6px;border-radius:12px;border:1px solid var(--line);background:var(--white);
+  cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:7px;transition:.11s var(--e)}
+.thsel button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.thsel button.sel{background:var(--lapist);border-color:var(--lapis);color:var(--lapisd);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3A5FA8"/><stop offset="100%" stop-color="#C9A96A"/>
+  </linearGradient>
+</defs></svg>
+
+<!-- ==================== ONBOARDING ==================== -->
+<div id="ob">
+  <div class="obin">
+    <div class="prog" id="obProg"></div>
+    <div id="obBody"></div>
+  </div>
+  <div class="obnav"><div class="in">
+    <button class="btn gh" id="obBack" style="flex:0 0 96px">უკან</button>
+    <button class="btn au" id="obNext" style="flex:1">გაგრძელება</button>
+  </div></div>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+
+<header>
+  <div class="htop">
+    <span id="logoSlot" class="mark"></span>
+    <div class="who"><b id="hiName">—</b><span id="hiSub">—</span></div>
+    <div class="av" id="avatar">—</div>
+  </div>
+</header>
+
+<!-- ==================== TODAY ==================== -->
+<section id="v-today" class="sel">
+  <div class="g pad mb">
+    <div class="cdlab" id="cdLab">დარჩენილი დრო</div>
+    <div class="cd"><div><b id="cdW">0</b><span>კვირა</span></div><div><b id="cdD">0</b><span>დღე</span></div><div><b id="cdH">0</b><span>საათი</span></div></div>
+  </div>
+
+  <div class="g pad mb">
+    <div class="ringwrap">
+      <div style="position:relative">
+        <svg class="ring" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="fil" id="ringFil" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div class="rcen"><div><b id="ringPct">0%</b><span>დღეს</span></div></div>
+      </div>
+      <div class="rside" id="ringSide"></div>
+    </div>
+  </div>
+
+  <div class="g pad mb" id="kcBox">
+    <div class="mhead"><b>კალორია</b><div class="v"><em id="kcNow">0</em> / <span id="kcTgt">0</span></div></div>
+    <div class="bar gold" id="kcBar"><i style="width:0"></i></div>
+    <div class="mhead" style="margin:12px 0 8px"><b style="font-size:12.5px;color:var(--dim)">ცილა</b><div class="v"><em id="pNow" style="font-size:13.5px">0</em> / <span id="pTgt">0</span> გ</div></div>
+    <div class="bar"><i id="pBar" style="width:0"></i></div>
+    <div id="overNote"></div>
+  </div>
+
+  <h2>დღის მიზნები <span class="cnt" id="hCnt"></span></h2>
+  <div id="todayHabits"></div>
+
+  <div class="g pad" id="waterBox">
+    <div class="mhead"><b>წყალი</b><div class="v" id="wTxt">—</div></div>
+    <div class="glasses" id="glasses"></div>
+  </div>
+
+  <h2 id="foodH">დღეს ვჭამე</h2>
+  <div id="todayFood"></div>
+  <button class="btn au" id="goFood" style="margin-top:3px">საჭმლის დამატება</button>
+  <div style="height:24px"></div>
+</section>
+
+<!-- ==================== FOOD ==================== -->
+<section id="v-food">
+  <h2>ჩემი საჭმელი</h2>
+  <p class="hint">ერთი დაწკაპუნება — სტანდარტული ულუფა პირდაპირ დღეში გადადის. გრამის შესაცვლელად დიდხანს დააჭირე.</p>
+  <div class="fav" id="favGrid"></div>
+  <button class="btn" id="otherFood" style="margin-top:10px">სხვა საჭმელი — მოძებნე ბაზაში</button>
+
+  <h2>დღის ჩანაწერი <span class="cnt" id="fCnt"></span></h2>
+  <div id="foodLog"></div>
+
+  <h2>დღეს კიდევ შემიძლია</h2>
+  <div id="sugBox"></div>
+  <div style="height:24px"></div>
+</section>
+
+<!-- ==================== TRAINING ==================== -->
+<section id="v-train">
+  <h2>ვარჯიშის სტილი</h2>
+  <p class="hint">აირჩიე რეჟიმი, რომელიც შენს კვირას შეესაბამება. არჩევისას მიზნები ავტომატურად განახლდება.</p>
+  <div id="styleList"></div>
+
+  <h2>სავარჯიშოები <span class="cnt" id="exCnt"></span></h2>
+  <p class="hint">დააჭირე ნებისმიერს — ნახავ ანიმირებულ სქემას, ტექნიკას და ხშირ შეცდომებს.</p>
+  <div class="chips" id="exCats"></div>
+  <div class="exgrid" id="exGrid"></div>
+
+  <h2>ზოგადი წესები</h2>
+  <div class="g pad mb note" id="rulesBox"></div>
+  <div style="height:24px"></div>
+</section>
+
+<!-- ==================== GOALS ==================== -->
+<section id="v-goals">
+  <h2>ჩემი მიზნები</h2>
+  <p class="hint">აქ იმართება ყველაფერი, რასაც ყოველდღე აკეთებ ან თავს იკავებ. თითოეულს შეგიძლია რაოდენობა, დღეები და თანდათანობითი ზრდა დაუყენო.</p>
+  <div id="goalList"></div>
+  <div class="row2" style="margin-top:10px">
+    <button class="btn au" id="addHabit">+ ახალი მიზანი</button>
+    <button class="btn" id="addQuit">+ ჩვევის მოშლა</button>
+  </div>
+
+  <h2>ძირითადი მიზანი</h2>
+  <div class="g pad" id="mainGoalBox"></div>
+  <div style="height:24px"></div>
+</section>
+
+<!-- ==================== CALENDAR ==================== -->
+<section id="v-cal">
+  <h2>კალენდარი</h2>
+  <p class="hint">დააჭირე დღეს და სრულ რეპორტს ნახავ.</p>
+  <div class="g pad mb">
+    <div class="cnav"><button id="calPrev">‹</button><b id="calTitle">—</b><button id="calNext">›</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="leg">
+      <em><s style="background:#4E7A62"></s>სრული</em>
+      <em><s style="background:#C9A96A"></s>ნაწილობრივ</em>
+      <em><s style="background:#B2674A"></s>გადაჭარბება</em>
+      <em><s style="background:#3A5FA8;border-radius:50%;width:7px;height:7px"></s>ვარჯიში</em>
+    </div>
+  </div>
+
+  <h2>სერია</h2>
+  <div class="row3" id="streaks"></div>
+
+  <h2>წონა</h2>
+  <div class="f">
+    <input type="number" step="0.1" id="wIn" inputmode="decimal" placeholder="დღევანდელი წონა">
+    <button class="btn sm au" id="wSave">ჩაწერა</button>
+  </div>
+  <div class="row3" style="margin-top:10px" id="wStats"></div>
+  <svg id="chart" viewBox="0 0 340 180" preserveAspectRatio="none" style="width:100%;height:180px;display:block;margin-top:10px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--wire)"></svg>
+  <div style="height:24px"></div>
+</section>
+
+<!-- ==================== PROFILE ==================== -->
+<section id="v-me">
+  <div class="g pad mb" style="text-align:center">
+    <span id="logoBig" class="mark lg" style="margin:2px auto 14px;display:block"></span>
+    <div class="wordmark lg">GEGMA</div>
+    <div class="eb" style="margin-top:11px">პირადი გეგმის სისტემა</div>
+  </div>
+
+  <h2>პროფილი</h2>
+  <div class="g pad mb">
+    <label class="lab">სახელი</label><input id="pName">
+    <div class="row2" style="margin-top:11px">
+      <div><label class="lab">ასაკი</label><input type="number" id="pAge" inputmode="numeric"></div>
+      <div><label class="lab">სქესი</label><select id="pSex"><option value="m">კაცი</option><option value="f">ქალი</option></select></div>
+    </div>
+    <div class="row2" style="margin-top:11px">
+      <div><label class="lab">სიმაღლე (სმ)</label><input type="number" id="pH" inputmode="numeric"></div>
+      <div><label class="lab">წონა (კგ)</label><input type="number" id="pW" step="0.1" inputmode="decimal"></div>
+    </div>
+  </div>
+
+  <h2>მიზანი</h2>
+  <div class="g pad mb">
+    <label class="lab">ტიპი — მონიშნე რამდენიც გინდა</label>
+    <div id="pGoals"></div>
+    <div class="row2" style="margin-top:11px">
+      <div><label class="lab">სამიზნე წონა</label><input type="number" id="pGW" step="0.1" inputmode="decimal"></div>
+      <div><label class="lab">ვადა</label><input type="date" id="pDL"></div>
+    </div>
+  </div>
+
+  <h2>დღიური ნორმები</h2>
+  <div class="g pad mb">
+    <div class="row2">
+      <div><label class="lab">კალორია</label><input type="number" id="pKc" inputmode="numeric"></div>
+      <div><label class="lab">ცილა (გ)</label><input type="number" id="pPr" inputmode="numeric"></div>
+    </div>
+    <div class="row2" style="margin-top:11px">
+      <div><label class="lab">წყალი (ჭიქა)</label><input type="number" id="pWa" inputmode="numeric"></div>
+      <div><label class="lab">ნაბიჯი</label><input type="number" id="pSt" inputmode="numeric"></div>
+    </div>
+    <div class="res y2" style="margin-top:12px"><b id="pCalc">—</b><span>რეკომენდებული კალორია შენი მონაცემებით</span></div>
+    <button class="btn sm" id="pApply" style="width:100%;margin-top:9px">რეკომენდაციის გამოყენება</button>
+  </div>
+
+  <h2>იერსახე</h2>
+  <div class="g pad mb">
+    <div class="thsel" id="thSel">
+      <button data-th="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>დღე</button>
+      <button data-th="dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>ღამე</button>
+      <button data-th="auto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor" stroke="none" opacity=".55"/></svg>ავტო</button>
+    </div>
+    <p class="hint" style="margin:11px 0 0">ავტომატური რეჟიმი ტელეფონის პარამეტრს მიჰყვება — ღამის ცვლაზე თვალს იზოგავს.</p>
+  </div>
+
+  <h2>რას ვაკონტროლებ</h2>
+  <div class="g mb"><div class="swrow"><div class="tx"><b>კვების აღრიცხვა</b><small>კალორია, ცილა, საჭმლის ბაზა</small></div><div class="sw" id="swFood"></div></div></div>
+  <div class="g mb"><div class="swrow"><div class="tx"><b>წყალი</b><small>დღიური ნორმა მთავარ ეკრანზე</small></div><div class="sw" id="swWater"></div></div></div>
+
+  <h2>ჩემი საჭმელი</h2>
+  <p class="hint">მონიშნე ის, რასაც ხშირად ჭამ — მთავარ ეკრანზე პირველი ისინი გამოჩნდება.</p>
+  <div class="chips" id="favCats"></div>
+  <div id="favPick"></div>
+
+  <h2>კალკულატორები</h2>
+  <div class="g pad mb">
+    <label class="lab">ნაბიჯები → კალორია</label>
+    <div class="row2"><input type="number" id="c1s" value="8000" inputmode="numeric"><input type="number" id="c1w" inputmode="decimal"></div>
+    <div class="res g2" style="margin-top:11px"><b id="c1o">0</b><span>კკალ · <span id="c1km">0</span> კმ</span></div>
+  </div>
+  <div class="g pad mb">
+    <label class="lab">დეფიციტი → დრო</label>
+    <div class="row2"><input type="number" id="c2d" value="500" inputmode="numeric"><input type="number" id="c2k" value="11" inputmode="decimal"></div>
+    <div class="row2" style="margin-top:11px">
+      <div class="res y2"><b id="c2w">0</b><span>კვირა</span></div>
+      <div class="res c2"><b id="c2r">0</b><span>კგ / კვირა</span></div>
+    </div>
+  </div>
+
+  <h2>AI შეფასება</h2>
+  <div class="g pad mb">
+    <div class="note" style="margin-bottom:12px">აღწერე ან გადაუღე ფოტო საჭმელს და კალორიას შეაფასებს. <b id="aiState">—</b></div>
+    <input id="aiText" placeholder="მაგ. ორი ხინკალი და მაწონი">
+    <div class="row2" style="margin-top:9px">
+      <button class="btn sm" id="aiAsk" style="width:100%">ტექსტით</button>
+      <button class="btn sm" id="aiPhotoBtn" style="width:100%">ფოტოთი</button>
+    </div>
+    <input type="file" id="aiPhoto" accept="image/*" hidden>
+    <div id="aiOut"></div>
+    <details style="margin-top:13px">
+      <summary style="font-size:12px;color:var(--dim2);cursor:pointer">API გასაღები</summary>
+      <p class="note" style="margin:10px 0">ინახება მხოლოდ ამ ტელეფონში. კოდში ან GitHub-ზე არასდროს ჩადო.</p>
+      <input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off">
+      <button class="btn sm" id="aiKeySave" style="width:100%;margin-top:8px">შენახვა</button>
+    </details>
+  </div>
+
+  <h2>სარეზერვო ასლი</h2>
+  <div class="g pad mb">
+    <p class="note" style="margin:0 0 12px">მონაცემები მხოლოდ ამ ტელეფონშია. თუ Safari-ს მეხსიერებას გაასუფთავებ ან ხატულას წაშლი — დაიკარგება. თვეში ერთხელ გადაინახე ასლი.</p>
+    <div class="row2">
+      <button class="btn" id="expBtn">ასლის შენახვა</button>
+      <button class="btn" id="impBtn">ასლის აღდგენა</button>
+    </div>
+    <input type="file" id="impFile" accept="application/json,.json" hidden>
+    <div class="rr" style="margin-top:13px"><span>ვერსია</span><b id="verTag">—</b></div>
+    <div class="rr" style="border:0;padding-bottom:0"><span>ოფლაინ რეჟიმი</span><b id="offTag">—</b></div>
+  </div>
+
+  <button class="btn dl" id="reset">ყველა მონაცემის წაშლა</button>
+  <div style="height:26px"></div>
+</section>
+</div>
+
+<nav id="nav" style="display:none"><div class="in">
+  <button data-v="today" class="sel"><svg viewBox="0 0 24 24"><path d="M4 13h3l2.5 6L13 5l2.5 8H20"/></svg>დღეს</button>
+  <button data-v="food"><svg viewBox="0 0 24 24"><path d="M5 3v7a3 3 0 006 0V3M8 13v8M17 3c-1.4 2-2 4-2 6s.6 3 2 3 2-1 2-3-.6-4-2-6zM17 12v9"/></svg>კვება</button>
+  <button data-v="train"><svg viewBox="0 0 24 24"><path d="M4 9v6M7.5 6.5v11M16.5 6.5v11M20 9v6M7.5 12h9"/></svg>ვარჯიში</button>
+  <button data-v="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>მიზნები</button>
+  <button data-v="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v3.5M16 3v3.5"/></svg>დღიური</button>
+  <button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/></svg>პროფილი</button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== LOGO ==================== */
+const LOGO=`<svg viewBox="0 0 96 96" width="100%" height="100%"><rect width="96" height="96" rx="21" fill="#23262E"/><g fill="none" stroke="#F4F2EC" stroke-width="10.5" stroke-linecap="round"><path d="M69.9 30.6 A29 29 0 1 0 69.9 65.4"/><path d="M52.5 48 H74.5"/></g><circle cx="69.9" cy="30.6" r="7.6" fill="#C9A96A"/></svg>`;
+
+/* ==================== LIBRARIES ==================== */
+const CATS=["ყველა","ცილა","ნახშირწყალი","ქართული","ხილი/ბოსტნეული","ცხიმი/კაკალი","სასმელი/ტკბილი","სწრაფი"];
+const FOOD=[
+["ქათმის მკერდი",1,165,31,150,"ულუფა"],["ქათმის ბარკალი",1,185,25,150,"ულუფა"],
+["საქონლის ხორცი",1,250,26,150,"ულუფა"],["ღორის ხორცი",1,290,25,150,"ულუფა"],
+["ინდაური",1,135,29,150,"ულუფა"],["კვერცხი",1,143,12.6,55,"ცალი"],
+["ომლეტი (3 კვერცხი)",1,168,11,180,"ულუფა"],["ტუნა ქილაში",1,116,26,120,"ქილა"],
+["ორაგული",1,208,20,150,"ულუფა"],["კალმახი",1,148,20,180,"თევზი"],
+["ხაჭო 5%",1,121,17,200,"ულუფა"],["ხაჭო 0%",1,71,18,200,"ულუფა"],
+["სულგუნი",1,290,20,50,"ნაჭერი"],["იმერული ყველი",1,265,18,50,"ნაჭერი"],
+["მაწონი",1,60,3,300,"ჭიქა"],["კეფირი",1,50,3.4,300,"ჭიქა"],
+["რძე 2%",1,50,3.3,250,"ჭიქა"],["პროტეინის ფხვნილი",1,400,80,30,"სკუპი"],["ძეხვი",1,300,12,50,"ულუფა"],
+
+["შვრიის ფაფა",2,380,13,60,"ულუფა"],["ბრინჯი მოხარშული",2,130,2.7,200,"ულუფა"],
+["წიწიბურა მოხარშული",2,110,3.6,200,"ულუფა"],["მაკარონი მოხარშული",2,158,5.8,200,"ულუფა"],
+["კარტოფილი მოხარშული",2,87,2,200,"ულუფა"],["კარტოფილი შემწვარი",2,312,3.4,150,"ულუფა"],
+["თეთრი პური",2,265,9,30,"ნაჭერი"],["შავი პური",2,250,8,30,"ნაჭერი"],
+["შოთი",2,270,9,100,"ნაჭერი"],["ლობიო მოხარშული",2,127,9,200,"ულუფა"],
+["ოსპი მოხარშული",2,116,9,200,"ულუფა"],["მჭადი",2,330,7,80,"ცალი"],
+
+["ხაჭაპური იმერული",3,290,10,300,"ცალი"],["ხაჭაპური აჭარული",3,300,11,400,"ცალი"],
+["ხინკალი",3,220,9,50,"ცალი"],["მწვადი",3,300,25,200,"შამფური"],
+["ლობიანი",3,270,8,250,"ცალი"],["ბადრიჯანი ნიგვზით",3,250,6,150,"ულუფა"],
+["ფხალი",3,180,5,120,"ულუფა"],["ჩახოხბილი",3,130,12,300,"ულუფა"],
+["ხარჩო",3,110,8,350,"თეფში"],["ჩიხირთმა",3,90,7,350,"თეფში"],
+["სოკო კეცზე",3,150,4,200,"ულუფა"],["შქმერული",3,220,18,250,"ულუფა"],
+
+["ვაშლი",4,52,.3,180,"ცალი"],["ბანანი",4,89,1.1,120,"ცალი"],
+["ფორთოხალი",4,47,.9,150,"ცალი"],["ყურძენი",4,69,.7,150,"მტევანი"],
+["საზამთრო",4,30,.6,300,"ნაჭერი"],["ნესვი",4,34,.8,250,"ნაჭერი"],
+["მსხალი",4,57,.4,170,"ცალი"],["ატამი",4,39,.9,150,"ცალი"],
+["ხურმა",4,70,.6,170,"ცალი"],["ლეღვი",4,74,.8,50,"ცალი"],
+["კიტრი",4,15,.7,120,"ცალი"],["პომიდორი",4,18,.9,120,"ცალი"],
+["კომბოსტო",4,25,1.3,150,"ულუფა"],["სტაფილო",4,41,.9,80,"ცალი"],
+["ხახვი",4,40,1.1,80,"ცალი"],["მწვანილი",4,25,2,30,"კონა"],
+["ბადრიჯანი",4,25,1,200,"ცალი"],["ისპანახი",4,23,2.9,100,"ულუფა"],
+["სალათი კიტრი-პომიდორი",4,20,.9,250,"ულუფა"],
+
+["ზეითუნის ზეთი",5,884,0,14,"კოვზი"],["მზესუმზირის ზეთი",5,884,0,14,"კოვზი"],
+["კარაქი",5,717,.9,10,"კოვზი"],["ნიგოზი",5,654,15,30,"მუჭა"],
+["თხილი",5,628,15,30,"მუჭა"],["არაქისის კარაქი",5,588,25,32,"ულუფა"],
+["მზესუმზირა",5,584,21,30,"მუჭა"],["ავოკადო",5,160,2,150,"ცალი"],
+
+["ლუდი",6,43,.5,500,"ჭიქა"],["ღვინო",6,83,0,150,"ჭიქა"],
+["არაყი / ჭაჭა",6,231,0,50,"ულუფა"],["კოკა-კოლა",6,42,0,330,"ქილა"],
+["ხილის წვენი",6,45,.5,250,"ჭიქა"],["შავი ყავა",6,1,.1,200,"ფინჯანი"],
+["ლატე",6,55,3,300,"ჭიქა"],["შოკოლადი",6,546,6,25,"ულუფა"],
+["ნაყინი",6,207,3.5,100,"ულუფა"],["ჩიფსი",6,536,6,50,"პაკეტი"],
+["ნამცხვარი",6,380,5,100,"ნაჭერი"],["თაფლი",6,304,.3,21,"კოვზი"],
+["შაქარი",6,387,0,5,"ჩაის კოვზი"],["ორცხობილა",6,450,7,25,"ულუფა"],
+
+["ჰამბურგერი",7,250,13,220,"ცალი"],["შაურმა",7,200,12,300,"ცალი"],
+["პიცა",7,266,11,120,"ნაჭერი"],["ჰოთდოგი",7,250,9,120,"ცალი"],
+["ფრი კარტოფილი",7,312,3.4,120,"ულუფა"],["სენდვიჩი",7,250,11,200,"ცალი"],
+["სუში როლი",7,150,6,200,"როლი"],["ლავაში ქათმით",7,190,13,250,"ცალი"]];
+
+/* [title, kind, unit, default, met, icon] */
+const EX=[
+["აჯიმანია","count","განმეორება",15,8,"⌃"],["ჩაჯდომა","count","განმეორება",25,5,"⌄"],
+["პლანკი","time","წამი",45,3.5,"▬"],["პრესი","count","განმეორება",25,4,"◲"],
+["აწევა ჯოხზე","count","განმეორება",4,8,"⤒"],["ბურპი","count","განმეორება",12,8,"✷"],
+["თოკზე ხტომა","time","წუთი",8,11,"∞"],["სირბილი","time","წუთი",20,9.8,"➤"],
+["ველოსიპედი","time","წუთი",30,7.5,"◉"],["ცურვა","time","წუთი",30,7,"≈"],
+["კრივი","time","წუთი",45,9,"✊"],["დარბაზი","time","წუთი",60,5,"▮"],
+["გაჭიმვა","time","წუთი",10,2.5,"⟡"],["ფეხით სიარული","count","ნაბიჯი",8000,3.5,"⇢"]];
+const HB=[
+["ძილი 7 საათი","check","",1,0,"☾"],["კითხვა","time","წუთი",20,0,"❐"],
+["მედიტაცია","time","წუთი",10,0,"◌"],["ინგლისური","time","წუთი",15,0,"⌘"],
+["დღის დაგეგმვა","check","",1,0,"✓"],["ცივი შხაპი","check","",1,0,"❄"]];
+const QUIT=["სიგარეტი","ალკოჰოლი","შაქარი","ღამის ჭამა","სოციალური ქსელი","ენერგეტიკული სასმელი","ფასთფუდი"];
+const GOALS=[["cut","ცხიმის დაკლება"],["bulk","კუნთის მომატება"],["keep","წონის შენარჩუნება"],["habit","ჩვევებზე მუშაობა"]];
+const MON=["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"];
+
+/* ==================== STORAGE ==================== */
+const DB=(()=>{const has=typeof window.storage!=="undefined"&&window.storage,P="gegma:";return{
+ async get(k){if(has){try{const r=await window.storage.get(k);return r?r.value:null}catch(e){return null}}try{return localStorage.getItem(P+k)}catch(e){return null}},
+ async set(k,v){if(has){try{await window.storage.set(k,v)}catch(e){}return}try{localStorage.setItem(P+k,v)}catch(e){}},
+ async keys(){if(has){try{const l=await window.storage.list("");return (l&&l.keys)||[]}catch(e){return[]}}try{return Object.keys(localStorage).filter(k=>k.indexOf(P)===0).map(k=>k.slice(P.length))}catch(e){return[]}},
+ async del(k){if(has){try{await window.storage.delete(k)}catch(e){}return}try{localStorage.removeItem(P+k)}catch(e){}},
+ async clear(){for(const k of await this.keys())await this.del(k)}}})();
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ds=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nf=n=>Math.round(n).toLocaleString("en-US").replace(/,/g," ");
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+let P={onboarded:false,name:"",sex:"m",age:24,h:180,w:80,gw:75,goals:["cut"],deadline:"2027-01-01",
+  kc:2200,pr:150,water:8,steps:8000,useFood:true,useWater:true,theme:"auto",style:"",start:ds()};
+let habits=[], favs=[], weights=[], cache={}, aiKey="";
+const blank=()=>({foods:[],h:{},water:0,steps:0});
+let today=ds(), day=blank();
+
+async function loadAll(){
+  const p=await DB.get("profile"); if(p){try{P={...P,...JSON.parse(p)}}catch(e){}}
+  if(P.goal&&!Array.isArray(P.goals))P.goals=[P.goal];
+  if(!Array.isArray(P.goals)||!P.goals.length)P.goals=["cut"];
+  const hh=await DB.get("habits"); if(hh){try{habits=JSON.parse(hh)}catch(e){}}
+  const fv=await DB.get("favs"); if(fv){try{favs=JSON.parse(fv)}catch(e){}}
+  const ww=await DB.get("weights"); if(ww){try{weights=JSON.parse(ww)}catch(e){}}
+  aiKey=(await DB.get("aikey"))||"";
+  for(const k of await DB.keys()) if(k.indexOf("d:")===0){const v=await DB.get(k);if(v){try{cache[k.slice(2)]=JSON.parse(v)}catch(e){}}}
+  day=cache[today]||blank(); cache[today]=day;
+}
+const saveP=()=>DB.set("profile",JSON.stringify(P));
+const saveH=()=>DB.set("habits",JSON.stringify(habits));
+const saveF=()=>DB.set("favs",JSON.stringify(favs));
+const saveD=()=>{cache[today]=day;return DB.set("d:"+today,JSON.stringify(day))};
+const saveW=()=>DB.set("weights",JSON.stringify(weights));
+
+/* ==================== HELPERS ==================== */
+const sumK=d=>(d.foods||[]).reduce((s,f)=>s+f.k,0);
+const sumP=d=>(d.foods||[]).reduce((s,f)=>s+f.p,0);
+function zone(f){const k=f[2],p=f[3],c=f[1];
+  if(k<20)return 1; if(c===7||c===6)return 3; if(k>=280&&p<15)return 3;
+  if(k<=150&&p>=10)return 1; if(k<=60)return 1; return 2}
+const ZT=["","თავისუფლად","ზომიერად","შეზღუდე"];
+function bmr(){return P.sex==="m"?10*P.w+6.25*P.h-5*P.age+5:10*P.w+6.25*P.h-5*P.age-161}
+const hasGoal=g=>(P.goals||[]).includes(g);
+function goalLabels(){return (P.goals||[]).map(g=>{const x=GOALS.find(y=>y[0]===g);return x?x[1]:g}).join(" · ")||"—"}
+function recKc(){const m=bmr()*1.4;
+  if(hasGoal("cut")&&hasGoal("bulk"))return Math.round(m-200);
+  if(hasGoal("cut"))return Math.round(m-500);
+  if(hasGoal("bulk"))return Math.round(m+300);
+  return Math.round(m)}
+function habTarget(h,date){
+  if(!h.prog||!h.prog.on)return h.base;
+  const d0=new Date(h.start||P.start), d1=new Date(date);
+  const wk=Math.max(0,Math.floor((d1-d0)/(864e5*(h.prog.every||7))));
+  return Math.min(h.prog.max||1e9, h.base+wk*(h.prog.step||1));
+}
+const activeToday=date=>{const wd=(new Date(date).getDay()+6)%7;
+  return habits.filter(h=>!h.days||h.days.length===0||h.days.includes(wd))};
+function habDone(h,c,date){const v=(c.h||{})[h.id]||0;
+  if(h.kind==="check"||h.kind==="quit")return v>=1;
+  return v>=habTarget(h,date)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1400)}
+function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/260),e=1-Math.pow(1-p,3);el.textContent=nf(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+
+/* ==================== ONBOARDING ==================== */
+let ob=0, obPick={ex:[],hb:[],quit:[],food:[]}, obTrain=true, obFood=true;
+const OBN=7;
+function obRender(){
+  $("#obProg").innerHTML=Array.from({length:OBN},(_,i)=>`<i class="${i<=ob?"on":""}"></i>`).join("");
+  $("#obBack").style.visibility=ob===0?"hidden":"visible";
+  $("#obNext").textContent=ob===OBN-1?"დაწყება":"გაგრძელება";
+  const B=$("#obBody"); B.className="fade";
+  if(ob===0)B.innerHTML=`<div class="hero"><span class="mark lg" style="display:block;margin:0 auto 20px">${LOGO}</span>
+    <div class="wordmark lg">GEGMA</div><div class="eb" style="margin-top:12px">პირადი გეგმის სისტემა</div></div>
+    <p class="step-s" style="text-align:center;margin-top:6px">გეგმა არ არის მხოლოდ ვარჯიშისა და კვების აპლიკაცია. ის შენს ნებისმიერ მიზანს აწყობს ყოველდღიურ ქმედებად — ჩვევის დამატებას, მოშლას, წონას, სწავლას.<br><br>ორ წუთში მოვირგებთ შენზე.</p>`;
+  if(ob===1)B.innerHTML=`<h1 class="step-t">როგორ მოგმართო?</h1><p class="step-s">სახელი მხოლოდ შენს ტელეფონშია და არსად არ იგზავნება.</p>
+    <input id="ob1" placeholder="სახელი" value="${P.name||""}">`;
+  if(ob===2)B.innerHTML=`<h1 class="step-t">შენი მონაცემები</h1><p class="step-s">ამის საფუძველზე გამოითვლება დღიური კალორია და დაწვილი ენერგია.</p>
+    <div class="sel2"><button class="opt ${P.sex==="m"?"on":""}" data-sex="m"><span class="b"></span><span class="tx"><b>კაცი</b></span></button>
+    <button class="opt ${P.sex==="f"?"on":""}" data-sex="f"><span class="b"></span><span class="tx"><b>ქალი</b></span></button></div>
+    <div class="row3" style="margin-top:12px">
+      <div><label class="lab">ასაკი</label><input type="number" id="ob2a" value="${P.age}" inputmode="numeric"></div>
+      <div><label class="lab">სიმაღლე</label><input type="number" id="ob2h" value="${P.h}" inputmode="numeric"></div>
+      <div><label class="lab">წონა</label><input type="number" id="ob2w" step="0.1" value="${P.w}" inputmode="decimal"></div></div>`;
+  if(ob===3)B.innerHTML=`<h1 class="step-t">რა არის მიზანი?</h1><p class="step-s">მონიშნე ყველა, რაც გინდა — შეზღუდვა არ არის. ცხიმის დაკლება და კუნთის მომატება ერთდროულადაც შეიძლება.</p>
+    ${GOALS.map(([v,l])=>`<button class="opt ${(P.goals||[]).includes(v)?"on":""}" data-goal="${v}" style="margin-bottom:8px"><span class="b"></span><span class="tx"><b>${l}</b></span></button>`).join("")}
+    <div class="row2" style="margin-top:12px">
+      <div><label class="lab">სამიზნე წონა</label><input type="number" id="ob3w" step="0.1" value="${P.gw}" inputmode="decimal"></div>
+      <div><label class="lab">ვადა</label><input type="date" id="ob3d" value="${P.deadline}"></div></div>`;
+  if(ob===4)B.innerHTML=`<h1 class="step-t">ვარჯიში</h1><p class="step-s">მონიშნე ის, რასაც აპირებ. რაოდენობასა და ზრდას შემდეგ ეკრანზე დააყენებ — ან მოგვიანებით, „მიზნებში".</p>
+    <div class="g" style="margin-bottom:14px"><div class="swrow"><div class="tx"><b>ვარჯიშს ვაკონტროლებ</b><small>თუ გამორთავ, მხოლოდ ჩვევები დარჩება</small></div><div class="sw ${obTrain?"on":""}" id="obSwT"></div></div></div>
+    <div id="obExList" style="${obTrain?"":"display:none"}">${EX.map((e,i)=>`<button class="opt ${obPick.ex.includes(i)?"on":""}" data-ex="${i}" style="margin-bottom:7px"><span class="b"></span><span class="tic" style="width:30px;height:30px;border-radius:9px">${svgIc(ICMAP[e[0]]||"dot")}</span><span class="tx"><b>${e[0]}</b><small>ნაგულისხმევი ${e[3]} ${e[2]}</small></span></button>`).join("")}</div>`;
+  if(ob===5)B.innerHTML=`<h1 class="step-t">რაოდენობა და ზრდა</h1><p class="step-s">დააყენე დღიური რაოდენობა. თუ „თანდათან ზრდას" ჩართავ, პირველ კვირას მცირედით დაიწყებ და ყოველ კვირას გაიზრდება.</p>
+    <div id="obTune">${obPick.ex.length?"":`<div class="empty">ვარჯიში არ მონიშნე — გამოტოვე ეს ნაბიჯი</div>`}</div>
+    <h2>ჩვევები</h2><div id="obHb">${HB.map((e,i)=>`<button class="opt ${obPick.hb.includes(i)?"on":""}" data-hb="${i}" style="margin-bottom:7px"><span class="b"></span><span class="tx"><b>${e[0]}</b></span></button>`).join("")}</div>
+    <h2>რისი მოშლა მინდა</h2><div id="obQt">${QUIT.map((q,i)=>`<button class="opt ${obPick.quit.includes(i)?"on":""}" data-qt="${i}" style="margin-bottom:7px"><span class="b"></span><span class="tx"><b>${q}</b><small>დღე ითვლება, თუ თავს შეიკავებ</small></span></button>`).join("")}</div>`;
+  if(ob===6)B.innerHTML=`<h1 class="step-t">კვება და წყალი</h1><p class="step-s">მონიშნე ის საჭმელი, რასაც ხშირად ჭამ — მთავარ ეკრანზე ერთი დაწკაპუნებით დაემატება. ბაზაში სხვა ყველაფერიც დარჩება.</p>
+    <div class="g" style="margin-bottom:12px"><div class="swrow"><div class="tx"><b>კვების აღრიცხვა</b><small>კალორია და ცილა</small></div><div class="sw ${obFood?"on":""}" id="obSwF"></div></div></div>
+    <div class="row2" style="margin-bottom:14px">
+      <div><label class="lab">წყალი (ჭიქა)</label><input type="number" id="ob6w" value="${P.water}" inputmode="numeric"></div>
+      <div><label class="lab">ნაბიჯი</label><input type="number" id="ob6s" value="${P.steps}" inputmode="numeric"></div></div>
+    <div id="obFoodList" style="${obFood?"":"display:none"}">
+      <div class="chips" id="obFCats">${CATS.map((c,i)=>`<button data-c="${i}" class="${i===0?"sel":""}">${c}</button>`).join("")}</div>
+      <div id="obFPick"></div></div>`;
+  bindOb();
+}
+let obFC=0;
+function obFoodPick(){
+  const list=FOOD.map((f,i)=>({f,i})).filter(({f})=>obFC===0||f[1]===obFC);
+  $("#obFPick").innerHTML=list.map(({f,i})=>`<button class="opt ${obPick.food.includes(i)?"on":""}" data-fd="${i}" style="margin-bottom:7px">
+    <span class="b"></span><span class="tx"><b><span class="z z${zone(f)}"></span>${f[0]}</b><small>1 ${f[5]} · ${Math.round(f[2]*f[4]/100)} კკალ</small></span></button>`).join("");
+  $$("[data-fd]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fd;
+    const k=obPick.food.indexOf(i); k<0?obPick.food.push(i):obPick.food.splice(k,1); b.classList.toggle("on")});
+}
+function obTune(){
+  if(!obPick.ex.length)return;
+  $("#obTune").innerHTML=obPick.ex.map(i=>{const e=EX[i];
+    return `<div class="g pad" style="margin-bottom:9px" data-tune="${i}">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px"><span class="tic" style="width:34px;height:34px">${svgIc(ICMAP[e[0]]||"dot")}</span>
+        <b style="flex:1;font-size:14px">${e[0]}</b></div>
+      <div class="row2"><div><label class="lab">დღეში (${e[2]})</label><input type="number" class="tBase" value="${e[3]}" inputmode="numeric"></div>
+      <div><label class="lab">კვირაში +</label><input type="number" class="tStep" value="${Math.max(1,Math.round(e[3]*0.2))}" inputmode="numeric"></div></div>
+      <div class="swrow" style="padding:11px 0 0"><div class="tx"><b style="font-size:13px">თანდათან ზრდა</b><small>დაიწყე მცირედით და ყოველ კვირას გაიზარდოს</small></div><div class="sw tProg"></div></div>
+      <div class="row2 tMaxBox" style="display:none;margin-top:9px"><div><label class="lab">დასაწყისი</label><input type="number" class="tStart" value="${Math.max(1,Math.round(e[3]*0.35))}" inputmode="numeric"></div>
+      <div><label class="lab">მაქსიმუმი</label><input type="number" class="tMax" value="${e[3]*2}" inputmode="numeric"></div></div></div>`}).join("");
+  $$(".tProg").forEach(sw=>sw.onclick=()=>{sw.classList.toggle("on");
+    sw.closest("[data-tune]").querySelector(".tMaxBox").style.display=sw.classList.contains("on")?"grid":"none"});
+}
+function bindOb(){
+  $$("[data-sex]").forEach(b=>b.onclick=()=>{P.sex=b.dataset.sex;$$("[data-sex]").forEach(x=>x.classList.toggle("on",x===b))});
+  $$("[data-goal]").forEach(b=>b.onclick=()=>{const v=b.dataset.goal;
+    if(!Array.isArray(P.goals))P.goals=[];
+    const i=P.goals.indexOf(v); i<0?P.goals.push(v):P.goals.splice(i,1);
+    if(!P.goals.length)P.goals=[v];
+    b.classList.toggle("on",P.goals.includes(v))});
+  const swT=$("#obSwT"); if(swT)swT.onclick=()=>{obTrain=!obTrain;swT.classList.toggle("on",obTrain);$("#obExList").style.display=obTrain?"block":"none"};
+  const swF=$("#obSwF"); if(swF)swF.onclick=()=>{obFood=!obFood;swF.classList.toggle("on",obFood);$("#obFoodList").style.display=obFood?"block":"none"};
+  $$("[data-ex]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ex,k=obPick.ex.indexOf(i);k<0?obPick.ex.push(i):obPick.ex.splice(k,1);b.classList.toggle("on")});
+  $$("[data-hb]").forEach(b=>b.onclick=()=>{const i=+b.dataset.hb,k=obPick.hb.indexOf(i);k<0?obPick.hb.push(i):obPick.hb.splice(k,1);b.classList.toggle("on")});
+  $$("[data-qt]").forEach(b=>b.onclick=()=>{const i=+b.dataset.qt,k=obPick.quit.indexOf(i);k<0?obPick.quit.push(i):obPick.quit.splice(k,1);b.classList.toggle("on")});
+  if(ob===5)obTune();
+  if(ob===6){obFoodPick();$$("#obFCats button").forEach(b=>b.onclick=()=>{obFC=+b.dataset.c;$$("#obFCats button").forEach(x=>x.classList.toggle("sel",x===b));obFoodPick()})}
+}
+function obCollect(){
+  if(ob===1)P.name=($("#ob1").value||"").trim()||"მეგობარო";
+  if(ob===2){P.age=+$("#ob2a").value||24;P.h=+$("#ob2h").value||180;P.w=+$("#ob2w").value||80}
+  if(ob===3){P.gw=+$("#ob3w").value||P.w;P.deadline=$("#ob3d").value||P.deadline}
+  if(ob===5){
+    habits=[];
+    $$("[data-tune]").forEach(el=>{
+      const i=+el.dataset.tune,e=EX[i],on=el.querySelector(".tProg").classList.contains("on");
+      const base=+el.querySelector(".tBase").value||e[3];
+      habits.push({id:uid(),title:e[0],kind:e[1],unit:e[2],icon:e[5],met:e[4],cat:"ex",
+        base:on?(+el.querySelector(".tStart").value||1):base,
+        prog:{on,step:+el.querySelector(".tStep").value||1,every:7,max:+el.querySelector(".tMax").value||base*2},
+        days:[],start:ds()});
+    });
+    obPick.hb.forEach(i=>{const e=HB[i];habits.push({id:uid(),title:e[0],kind:e[1],unit:e[2],icon:e[5],met:0,cat:"hb",base:e[3],prog:{on:false},days:[],start:ds()})});
+    obPick.quit.forEach(i=>habits.push({id:uid(),title:QUIT[i],kind:"quit",unit:"",icon:"⊘",met:0,cat:"quit",base:1,prog:{on:false},days:[],start:ds()}));
+  }
+  if(ob===6){P.water=+$("#ob6w").value||8;P.steps=+$("#ob6s").value||8000;P.useFood=obFood;favs=[...obPick.food]}
+}
+$("#obNext").onclick=async()=>{
+  obCollect();
+  if(ob===4&&!obTrain)obPick.ex=[];
+  if(ob<OBN-1){ob++;obRender();window.scrollTo(0,0);return}
+  P.kc=recKc(); P.pr=Math.round(P.w*1.8); P.onboarded=true; P.start=ds();
+  await saveP(); await saveH(); await saveF();
+  $("#ob").classList.remove("on"); startApp(); toast("გეგმა აწყობილია");
+};
+$("#obBack").onclick=()=>{if(ob>0){ob--;obRender();window.scrollTo(0,0)}};
+
+/* ==================== TODAY ==================== */
+function renderHead(){
+  $("#logoSlot").innerHTML=LOGO; $("#logoBig").innerHTML=LOGO;
+  const h=new Date().getHours();
+  $("#hiName").textContent=(h<5?"ღამე მშვიდობისა":h<11?"დილა მშვიდობისა":h<18?"გამარჯობა":"საღამო მშვიდობისა")+", "+P.name;
+  $("#hiSub").textContent=goalLabels();
+  $("#avatar").textContent=(P.name||"G").trim().charAt(0).toUpperCase();
+}
+function renderCd(){
+  const end=new Date(P.deadline+"T23:59:59"), ms=end-new Date();
+  if(ms<=0){$("#cdW").textContent="0";$("#cdD").textContent="0";$("#cdH").textContent="0";$("#cdLab").textContent="ვადა ამოიწურა";return}
+  const hh=Math.floor(ms/36e5),dd=Math.floor(hh/24);
+  $("#cdW").textContent=Math.floor(dd/7);$("#cdD").textContent=dd%7;$("#cdH").textContent=hh%24;
+  $("#cdLab").textContent="დარჩა "+new Date(P.deadline).toLocaleDateString("ka-GE",{day:"numeric",month:"long"})+"-მდე";
+}
+function dayScore(c,date){
+  const act=activeToday(date); let tot=0,done=0;
+  act.forEach(h=>{tot++;if(habDone(h,c,date))done++});
+  if(P.useWater){tot++;if((c.water||0)>=P.water)done++}
+  if(P.useFood){tot++;const k=sumK(c);if(k>0&&k<=P.kc)done++}
+  return {done,tot,pct:tot?done/tot:0};
+}
+function renderRing(){
+  const s=dayScore(day,today), C=326.7;
+  $("#ringFil").style.strokeDashoffset=C-C*Math.min(1,s.pct);
+  $("#ringPct").textContent=Math.round(s.pct*100)+"%";
+  const burn=activeToday(today).reduce((a,h)=>{
+    const v=(day.h||{})[h.id]||0; if(!h.met||!v)return a;
+    const hrs=h.kind==="time"?(h.unit==="წამი"?v/3600:v/60):v/60*0.6;
+    return a+h.met*P.w*hrs},0);
+  $("#ringSide").innerHTML=`
+    <div class="rl"><span>შესრულებული</span><b>${s.done} / ${s.tot}</b></div>
+    ${P.useWater?`<div class="rl"><span>წყალი</span><b>${day.water} / ${P.water}</b></div>`:""}
+    <div class="rl"><span>დაწვილი</span><b>${nf(burn)} კკალ</b></div>
+    <div class="rl"><span>წონა</span><b>${weights.length?weights[weights.length-1].w.toFixed(1)+" კგ":"—"}</b></div>`;
+}
+function renderKc(){
+  $("#kcBox").style.display=P.useFood?"":"none";
+  $("#foodH").style.display=P.useFood?"":"none";
+  $("#goFood").style.display=P.useFood?"":"none";
+  if(!P.useFood)return;
+  const k=sumK(day),pr=sumP(day),over=k>P.kc;
+  countUp($("#kcNow"),k); $("#kcTgt").textContent=nf(P.kc);
+  $("#pNow").textContent=Math.round(pr); $("#pTgt").textContent=P.pr;
+  $("#kcBar").className="bar "+(over?"over":"gold");
+  $("#kcBar").firstElementChild.style.width=Math.min(100,k/P.kc*100)+"%";
+  $("#pBar").style.width=Math.min(100,pr/P.pr*100)+"%";
+  $("#overNote").innerHTML=over?`<div class="overnote">დღის ნორმას გადააჭარბე <b>${nf(k-P.kc)} კკალ-ით</b>. ეს ერთი დღე გეგმას არ ანგრევს — ხვალ დაბრუნდი ნორმაზე და არაფერი დააკლო.</div>`:"";
+}
+function renderHabits(){
+  const act=activeToday(today);
+  $("#hCnt").textContent=act.length?act.filter(h=>habDone(h,day,today)).length+" / "+act.length:"";
+  if(!act.length){$("#todayHabits").innerHTML=`<div class="empty">მიზნები ჯერ არ დაგიყენებია.<br>გადადი „მიზნებში" და დაამატე.</div>`;return}
+  $("#todayHabits").innerHTML=act.map(h=>{
+    const v=(day.h||{})[h.id]||0, t=habTarget(h,today), done=habDone(h,day,today);
+    const ctl = (h.kind==="check"||h.kind==="quit")
+      ? `<div class="chk ${v>=1?"on":""}" data-tog="${h.id}"></div>`
+      : `<div class="step"><button data-dec="${h.id}">−</button><div class="val">${v}<em>/${t}</em></div><button data-inc="${h.id}">+</button></div>`;
+    const stepUnit=h.kind==="time"&&h.unit==="წამი"?15:h.unit==="ნაბიჯი"?500:h.base>=20?5:1;
+    return `<div class="g hb ${done?"done":""}">
+      <div class="ic tic">${hIcon(h)}</div>
+      <div class="t"><b>${h.title}</b><small>${h.kind==="quit"?"დღეს თავს ვიკავებ":t+" "+(h.unit||"")}${h.prog&&h.prog.on?" · იზრდება":""}</small>
+        ${(h.kind!=="check"&&h.kind!=="quit")?`<div class="hbar"><i style="width:${Math.min(100,v/t*100)}%"></i></div>`:""}</div>
+      ${ctl}<span style="display:none">${stepUnit}</span></div>`}).join("");
+  $$("[data-inc]").forEach(b=>b.onclick=async()=>{const h=habits.find(x=>x.id===b.dataset.inc);
+    const u=h.kind==="time"&&h.unit==="წამი"?15:h.unit==="ნაბიჯი"?500:h.base>=20?5:1;
+    day.h[h.id]=((day.h||{})[h.id]||0)+u; await saveD(); renderHabits(); renderRing()});
+  $$("[data-dec]").forEach(b=>b.onclick=async()=>{const h=habits.find(x=>x.id===b.dataset.dec);
+    const u=h.kind==="time"&&h.unit==="წამი"?15:h.unit==="ნაბიჯი"?500:h.base>=20?5:1;
+    day.h[h.id]=Math.max(0,((day.h||{})[h.id]||0)-u); await saveD(); renderHabits(); renderRing()});
+  $$("[data-tog]").forEach(b=>b.onclick=async()=>{const id=b.dataset.tog;
+    day.h[id]=(day.h||{})[id]>=1?0:1; await saveD(); renderHabits(); renderRing()});
+}
+function renderWater(){
+  $("#waterBox").style.display=P.useWater?"":"none"; if(!P.useWater)return;
+  $("#wTxt").textContent=day.water+" / "+P.water+" ჭიქა · "+(day.water*0.3).toFixed(1)+" ლ";
+  $("#glasses").innerHTML=Array.from({length:P.water},(_,i)=>`<button class="${day.water>=i+1?"on":""}" data-g="${i+1}"></button>`).join("");
+  $$("[data-g]").forEach(b=>b.onclick=async()=>{const g=+b.dataset.g;day.water=day.water===g?g-1:g;await saveD();renderWater();renderRing()});
+}
+function renderTodayFood(){
+  if(!P.useFood)return;
+  $("#todayFood").innerHTML=day.foods.length?day.foods.map((f,i)=>
+    `<div class="g lrow"><div class="t"><b>${f.n}</b><small>${f.g} გ · ${Math.round(f.p)} გ ცილა</small></div>
+     <div class="n">${nf(f.k)}<em>კკალ</em></div><button class="x" data-df="${i}">×</button></div>`).join("")
+    :`<div class="empty">დღეს ჯერ არაფერი ჩაგიწერია</div>`;
+  $$("[data-df]").forEach(b=>b.onclick=async()=>{day.foods.splice(+b.dataset.df,1);await saveD();renderTodayFood();renderKc();renderRing();renderFoodPage()});
+}
+
+/* ==================== FOOD PAGE ==================== */
+function renderFoodPage(){
+  const list=favs.length?favs:FOOD.map((_,i)=>i).filter(i=>zone(FOOD[i])===1).slice(0,8);
+  $("#favGrid").innerHTML=list.map(i=>{const f=FOOD[i];
+    return `<button class="g fcard" data-qa="${i}"><b><span class="z z${zone(f)}"></span>${f[0]}</b>
+      <small>1 ${f[5]} · ${f[4]} გ</small><small style="color:var(--gold);margin-top:3px">${Math.round(f[2]*f[4]/100)} კკალ</small></button>`}).join("");
+  $$("[data-qa]").forEach(b=>{
+    let lp=null;
+    const add=async()=>{const f=FOOD[+b.dataset.qa];
+      day.foods.push({n:f[0],g:f[4],k:f[2]*f[4]/100,p:f[3]*f[4]/100});
+      await saveD();renderTodayFood();renderKc();renderRing();renderFoodPage();
+      toast(sumK(day)>P.kc?"ნორმა გადაცილებულია":f[0]+" დაემატა")};
+    b.onclick=()=>{if(b._long){b._long=false;return}add()};
+    b.addEventListener("touchstart",()=>{lp=setTimeout(()=>{b._long=true;openFood(+b.dataset.qa)},480)},{passive:true});
+    ["touchend","touchmove","touchcancel"].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(lp),{passive:true}));
+    b.oncontextmenu=e=>{e.preventDefault();openFood(+b.dataset.qa)};
+  });
+  $("#fCnt").textContent=day.foods.length?nf(sumK(day))+" კკალ":"";
+  $("#foodLog").innerHTML=day.foods.length?day.foods.map((f,i)=>
+    `<div class="g lrow"><div class="t"><b>${f.n}</b><small>${f.g} გ</small></div>
+     <div class="n">${nf(f.k)}<em>კკალ</em></div><button class="x" data-df2="${i}">×</button></div>`).join("")
+    :`<div class="empty">ცარიელია</div>`;
+  $$("[data-df2]").forEach(b=>b.onclick=async()=>{day.foods.splice(+b.dataset.df2,1);await saveD();renderFoodPage();renderTodayFood();renderKc();renderRing()});
+  renderSug();
+}
+function renderSug(){
+  const left=P.kc-sumK(day), pl=P.pr-sumP(day);
+  if(left<=60){$("#sugBox").innerHTML=`<div class="warn bad">დღის ნორმა ამოწურულია. აქედან წყალი, ჩაი ან შავი ყავა. თუ მშივრად ხარ, ეს ჩვეულებრივ წყურვილი ან ძილის ნაკლებობაა.</div>`;return}
+  const fit=FOOD.map((f,i)=>({f,i,z:zone(f),k:f[2]*f[4]/100,p:f[3]*f[4]/100}))
+    .filter(o=>o.z===1&&o.k<=left).sort((a,b)=>(b.p/Math.max(b.k,1))-(a.p/Math.max(a.k,1))).slice(0,5);
+  $("#sugBox").innerHTML=`<div class="warn ${pl>60?"mid":"ok"}">დაგრჩა <b>${nf(left)} კკალ</b>${pl>0?` და <b>${Math.round(pl)} გ ცილა</b>. ${pl>60?"ცილაზე მიაწექი — ეს ზოგავს კუნთს.":""}`:", ცილა უკვე ავსებული გაქვს."}</div>`
+    +fit.map(o=>`<button class="g lrow" data-sf="${o.i}" style="width:100%;border:1px solid var(--wire);text-align:left">
+      <div class="t"><b><span class="z z1"></span>${o.f[0]}</b><small>1 ${o.f[5]} · ${Math.round(o.p)} გ ცილა</small></div>
+      <div class="n">${nf(o.k)}<em>კკალ</em></div></button>`).join("");
+  $$("[data-sf]").forEach(b=>b.onclick=()=>openFood(+b.dataset.sf));
+}
+let fc=0,fq="";
+$("#otherFood").onclick=()=>{fc=0;fq="";openSearch()};
+function openSearch(){
+  sheet(`<h3>სხვა საჭმელი</h3><div class="sub">${FOOD.length} პროდუქტი ბაზაში</div>
+    <input id="sq" placeholder="მოძებნე…" autocomplete="off" value="${fq}">
+    <div class="chips" id="sc" style="margin-top:11px">${CATS.map((c,i)=>`<button data-c="${i}" class="${i===fc?"sel":""}">${c}</button>`).join("")}</div>
+    <div id="sl"></div>`);
+  const draw=()=>{
+    const q=fq.trim().toLowerCase();
+    const l=FOOD.map((f,i)=>({f,i})).filter(({f})=>(fc===0||f[1]===fc)&&(!q||f[0].toLowerCase().includes(q)));
+    $("#sl").innerHTML=l.length?l.map(({f,i})=>`<button class="lrow" data-so="${i}" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--wire);border-radius:13px;text-align:left">
+      <div class="t"><b><span class="z z${zone(f)}"></span>${f[0]}</b><small>1 ${f[5]} · ${f[4]} გ</small></div>
+      <div class="n">${nf(f[2]*f[4]/100)}<em>კკალ</em></div></button>`).join("")
+      :`<div class="empty">ვერ მოიძებნა. სცადე AI შეფასება პროფილში.</div>`;
+    $$("[data-so]").forEach(b=>b.onclick=()=>openFood(+b.dataset.so));
+  };
+  $("#sq").oninput=e=>{fq=e.target.value;draw()};
+  $$("#sc button").forEach(b=>b.onclick=()=>{fc=+b.dataset.c;$$("#sc button").forEach(x=>x.classList.toggle("sel",x===b));draw()});
+  draw();
+}
+function openFood(i){
+  const f=FOOD[i],z=zone(f);
+  const M=[[0.5,"ნახევარი"],[1,"ერთი"],[1.5,"ერთნახევარი"],[2,"ორი"],[3,"სამი"]];
+  const zm={1:["ok","<b>თავისუფლად.</b> ცილით მდიდარია და კალორიაში იაფი."],
+            2:["mid","<b>ზომიერად.</b> გეგმაში ჯდება, ოღონდ ულუფას თვალი ადევნე."],
+            3:["bad","<b>შეზღუდე.</b> ბევრი კალორია, ცოტა ცილა."]}[z];
+  sheet(`<h3>${f[0]}</h3><div class="sub">${f[2]} კკალ · ${f[3]} გ ცილა / 100 გ · ${ZT[z]}</div>
+    <div class="warn ${zm[0]}">${zm[1]}</div>
+    <div class="chips" id="fm">${M.map(([m,l])=>`<button data-m="${m}" class="${m===1?"sel":""}">${l} · ${Math.round(f[4]*m)} გ</button>`).join("")}</div>
+    <label class="lab">გრამი</label><input type="number" id="fg" value="${f[4]}" inputmode="numeric">
+    <div class="rr"><span>კალორია</span><b id="fk">—</b></div>
+    <div class="rr"><span>ცილა</span><b id="fp">—</b></div>
+    <div id="fpr"></div>
+    <div class="row2" style="margin-top:13px">
+      <button class="btn ${favs.includes(i)?"":"gh"}" id="ffav">${favs.includes(i)?"★ რჩეულია":"☆ რჩეულებში"}</button>
+      <button class="btn au" id="fadd">დამატება</button></div>`);
+  const upd=()=>{const v=+$("#fg").value||0,k=f[2]*v/100;
+    $("#fk").textContent=nf(k)+" კკალ";$("#fp").textContent=(f[3]*v/100).toFixed(1)+" გ";
+    if(!P.useFood){$("#fpr").innerHTML="";return}
+    const left=P.kc-sumK(day)-k;
+    $("#fpr").innerHTML=left<0?`<div class="warn bad">ამის შემდეგ ნორმას <b>${nf(-left)} კკალ-ით</b> გადააჭარბებ.</div>`
+      :`<div class="warn ok">ამის შემდეგ კიდევ <b>${nf(left)} კკალ</b> დაგრჩება.</div>`};
+  $("#fg").oninput=upd; upd();
+  $$("#fm button").forEach(b=>b.onclick=()=>{$$("#fm button").forEach(x=>x.classList.toggle("sel",x===b));$("#fg").value=Math.round(f[4]*+b.dataset.m);upd()});
+  $("#ffav").onclick=async()=>{const k=favs.indexOf(i);k<0?favs.push(i):favs.splice(k,1);await saveF();
+    $("#ffav").textContent=favs.includes(i)?"★ რჩეულია":"☆ რჩეულებში";$("#ffav").classList.toggle("gh",!favs.includes(i));renderFoodPage();renderFavPick()};
+  $("#fadd").onclick=async()=>{const v=+$("#fg").value||0;if(!v)return;
+    day.foods.push({n:f[0],g:v,k:f[2]*v/100,p:f[3]*v/100});await saveD();closeSheet();
+    renderTodayFood();renderKc();renderRing();renderFoodPage();
+    toast(sumK(day)>P.kc?"ნორმა გადაცილებულია":f[0]+" დაემატა")};
+}
+
+/* ==================== GOALS ==================== */
+function renderGoals(){
+  $("#goalList").innerHTML=habits.length?habits.map(h=>{
+    const t=habTarget(h,today);
+    return `<div class="g hb"><div class="ic tic">${hIcon(h)}</div>
+      <div class="t"><b>${h.title}</b><small>${h.kind==="quit"?"მოშლა":t+" "+(h.unit||"")+(h.prog&&h.prog.on?" · +"+h.prog.step+"/კვირა":"")}</small></div>
+      <button class="btn sm gh" data-eh="${h.id}" style="padding:8px 12px">რედაქტირება</button></div>`}).join("")
+    :`<div class="empty">მიზნები ჯერ არ არის.<br>დაამატე ქვემოთ.</div>`;
+  $$("[data-eh]").forEach(b=>b.onclick=()=>editHabit(b.dataset.eh));
+  const diff=P.w-P.gw, wks=Math.max(1,Math.round((new Date(P.deadline)-new Date())/6048e5));
+  $("#mainGoalBox").innerHTML=`
+    <div class="rr"><span>ტიპი</span><b style="font-family:var(--geo)">${goalLabels()}</b></div>
+    <div class="rr"><span>ახლა</span><b>${P.w} კგ</b></div>
+    <div class="rr"><span>სამიზნე</span><b>${P.gw} კგ</b></div>
+    <div class="rr"><span>სხვაობა</span><b>${diff>0?"−":"+"}${Math.abs(diff).toFixed(1)} კგ</b></div>
+    <div class="rr"><span>დარჩენილი კვირა</span><b>${wks}</b></div>
+    <div class="rr"><span>ტემპი</span><b>${(Math.abs(diff)/wks).toFixed(2)} კგ/კვ</b></div>
+    ${Math.abs(diff)/wks>1?`<div class="warn bad" style="margin-top:12px">კვირაში ${(Math.abs(diff)/wks).toFixed(1)} კგ ძალიან სწრაფია. ჯანსაღი ტემპი 0.5–0.8 კგ-ია — ან ვადა გადაწიე, ან სამიზნე შეარბილე.</div>`:""}`;
+}
+function editHabit(id){
+  const h=habits.find(x=>x.id===id); if(!h)return;
+  const DW=["ორ","სა","ოთ","ხუ","პა","შა","კვ"];
+  sheet(`<h3>${h.title}</h3><div class="sub">${h.cat==="quit"?"ჩვევის მოშლა":h.cat==="ex"?"ვარჯიში":"ჩვევა"}</div>
+    <label class="lab">დასახელება</label><input id="ehT" value="${h.title}">
+    ${h.kind!=="check"&&h.kind!=="quit"?`
+    <div class="row2" style="margin-top:11px">
+      <div><label class="lab">დღეში (${h.unit})</label><input type="number" id="ehB" value="${h.base}" inputmode="numeric"></div>
+      <div><label class="lab">კვირაში +</label><input type="number" id="ehS" value="${(h.prog&&h.prog.step)||1}" inputmode="numeric"></div></div>
+    <div class="swrow" style="padding:13px 0 0"><div class="tx"><b style="font-size:13.5px">თანდათან ზრდა</b><small>ამჟამად: ${habTarget(h,today)} ${h.unit}</small></div><div class="sw ${h.prog&&h.prog.on?"on":""}" id="ehP"></div></div>
+    <div class="row2" id="ehMB" style="margin-top:9px;${h.prog&&h.prog.on?"":"display:none"}">
+      <div><label class="lab">ყოველ (დღე)</label><input type="number" id="ehE" value="${(h.prog&&h.prog.every)||7}" inputmode="numeric"></div>
+      <div><label class="lab">მაქსიმუმი</label><input type="number" id="ehM" value="${(h.prog&&h.prog.max)||h.base*2}" inputmode="numeric"></div></div>`:""}
+    <label class="lab" style="margin-top:14px">რომელ დღეებში</label>
+    <div class="chips" id="ehD">${DW.map((d,i)=>`<button data-d="${i}" class="${!h.days||h.days.length===0||h.days.includes(i)?"sel":""}">${d}</button>`).join("")}</div>
+    <p class="hint">თუ ყველა მონიშნულია, მიზანი ყოველდღიურია.</p>
+    <div class="row2" style="margin-top:8px">
+      <button class="btn dl" id="ehDel">წაშლა</button><button class="btn au" id="ehSave">შენახვა</button></div>`);
+  const psw=$("#ehP"); if(psw)psw.onclick=()=>{psw.classList.toggle("on");$("#ehMB").style.display=psw.classList.contains("on")?"grid":"none"};
+  $$("#ehD button").forEach(b=>b.onclick=()=>b.classList.toggle("sel"));
+  $("#ehDel").onclick=async()=>{if(!confirm("წავშალო: "+h.title+"?"))return;
+    habits=habits.filter(x=>x.id!==id);await saveH();closeSheet();renderGoals();renderHabits();renderRing();toast("წაიშალა")};
+  $("#ehSave").onclick=async()=>{
+    h.title=($("#ehT").value||"").trim()||h.title;
+    if($("#ehB")){h.base=+$("#ehB").value||h.base;
+      h.prog={on:psw.classList.contains("on"),step:+$("#ehS").value||1,every:+$("#ehE").value||7,max:+$("#ehM").value||h.base*2}}
+    const dd=$$("#ehD button").filter(b=>b.classList.contains("sel")).map(b=>+b.dataset.d);
+    h.days=dd.length===7?[]:dd;
+    await saveH();closeSheet();renderGoals();renderHabits();renderRing();toast("შენახულია")};
+}
+function newHabit(quit){
+  const lib=quit?QUIT.map(q=>[q,"quit","",1,0,"⊘"]):[...EX,...HB];
+  sheet(`<h3>${quit?"რისი მოშლა მინდა":"ახალი მიზანი"}</h3>
+    <div class="sub">აირჩიე მზა ან შექმენი შენი</div>
+    <div id="nhL">${lib.map((e,i)=>`<button class="opt" data-nh="${i}" style="margin-bottom:7px;width:100%">
+      <span class="tic" style="width:30px;height:30px;border-radius:9px">${svgIc(quit?"ban":(ICMAP[e[0]]||"dot"))}</span><span class="tx"><b>${e[0]}</b>${e[2]?`<small>ნაგულისხმევი ${e[3]} ${e[2]}</small>`:""}</span></button>`).join("")}</div>
+    <label class="lab" style="margin-top:14px">ან შენი</label>
+    <input id="nhC" placeholder="მაგ. გიტარაზე ვარჯიში">
+    <div class="row2" style="margin-top:9px">
+      <div><label class="lab">რაოდენობა</label><input type="number" id="nhV" value="1" inputmode="numeric"></div>
+      <div><label class="lab">ერთეული</label><input id="nhU" placeholder="წუთი / განმეორება"></div></div>
+    <button class="btn au" id="nhAdd" style="margin-top:12px">დამატება</button>`);
+  $$("[data-nh]").forEach(b=>b.onclick=async()=>{const e=lib[+b.dataset.nh];
+    habits.push({id:uid(),title:e[0],kind:e[1],unit:e[2],icon:e[5],met:e[4]||0,cat:quit?"quit":(EX.includes(e)?"ex":"hb"),
+      base:e[3],prog:{on:false,step:1,every:7,max:e[3]*2},days:[],start:ds()});
+    await saveH();closeSheet();renderGoals();renderHabits();renderRing();toast(e[0]+" დაემატა")});
+  $("#nhAdd").onclick=async()=>{const t=($("#nhC").value||"").trim(); if(!t)return;
+    const u=($("#nhU").value||"").trim(), v=+$("#nhV").value||1;
+    habits.push({id:uid(),title:t,kind:u?"count":"check",unit:u,icon:"◆",met:0,cat:"hb",
+      base:v,prog:{on:false,step:1,every:7,max:v*3},days:[],start:ds()});
+    await saveH();closeSheet();renderGoals();renderHabits();renderRing();toast(t+" დაემატა")};
+}
+$("#addHabit").onclick=()=>newHabit(false);
+$("#addQuit").onclick=()=>newHabit(true);
+
+/* ==================== CALENDAR ==================== */
+let calM=new Date(); calM.setDate(1);
+function dstate(c,date){
+  if(!c)return"";
+  if(P.useFood&&sumK(c)>P.kc)return"over";
+  const s=dayScore(c,date);
+  if(s.tot&&s.pct>=.999)return"full";
+  if(s.done>0||c.water||(c.foods&&c.foods.length))return"part";
+  return"";
+}
+function renderCal(){
+  const y=calM.getFullYear(),m=calM.getMonth();
+  $("#calTitle").textContent=MON[m]+" "+y;
+  const off=(new Date(y,m,1).getDay()+6)%7, len=new Date(y,m+1,0).getDate();
+  let h=["ორ","სა","ოთ","ხუ","პა","შა","კვ"].map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<off;i++)h+=`<div class="d blank"></div>`;
+  for(let d=1;d<=len;d++){
+    const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"), c=cache[k];
+    const ex=c&&c.h&&habits.some(x=>x.cat==="ex"&&(c.h[x.id]||0)>0);
+    h+=`<div class="d ${dstate(c,k)} ${k===today?"now":""}" data-day="${k}"><span>${d}</span><i class="${ex?"w":""}"></i></div>`}
+  $("#cal").innerHTML=h;
+  $$("[data-day]").forEach(e=>e.onclick=()=>dayReport(e.dataset.day));
+  // streaks
+  let cur=0,best=0,run=0; const keys=Object.keys(cache).sort();
+  for(let i=0;i<keys.length;i++){const s=dayScore(cache[keys[i]],keys[i]);
+    if(s.tot&&s.pct>=.7){run++;best=Math.max(best,run)}else run=0}
+  for(let i=keys.length-1;i>=0;i--){const s=dayScore(cache[keys[i]],keys[i]);
+    if(s.tot&&s.pct>=.7)cur++;else break}
+  const total=keys.filter(k=>dayScore(cache[k],k).pct>=.7).length;
+  $("#streaks").innerHTML=`<div class="res y2"><b>${cur}</b><span>მიმდინარე სერია</span></div>
+    <div class="res g2"><b>${best}</b><span>საუკეთესო</span></div>
+    <div class="res c2"><b>${total}</b><span>სულ კარგი დღე</span></div>`;
+}
+$("#calPrev").onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
+$("#calNext").onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
+function dayReport(k){
+  const c=cache[k];
+  if(!c){sheet(`<h3>${k}</h3><div class="sub">ჩანაწერი არ არის</div><div class="empty">ამ დღეს არაფერი ჩაწერილა</div>`);return}
+  const s=dayScore(c,k), kc=sumK(c), diff=kc-P.kc, w=weights.find(x=>x.d===k);
+  const head=P.useFood&&diff>0?`<div class="warn bad"><b>გადააჭარბე ${nf(diff)} კკალ-ით.</b> ნორმა ${nf(P.kc)}, ჭამე ${nf(kc)}.</div>`
+    :s.pct>=.999?`<div class="warn ok"><b>სრული დღე.</b> ყველაფერი შესრულებულია.</div>`
+    :`<div class="warn mid">შესრულებულია <b>${s.done} / ${s.tot}</b>.</div>`;
+  const hl=activeToday(k).map(h=>{const v=(c.h||{})[h.id]||0,t=habTarget(h,k);
+    return `<div class="rr"><span>${h.title}</span><b style="color:${habDone(h,c,k)?"var(--green)":"var(--dim2)"}">${h.kind==="quit"||h.kind==="check"?(v>=1?"✓":"—"):v+" / "+t}</b></div>`}).join("");
+  sheet(`<h3>${+k.slice(8)} ${MON[+k.slice(5,7)-1]}</h3><div class="sub">${k}</div>${head}
+    ${P.useFood?`<div class="rr"><span>კალორია</span><b style="color:${diff>0?"var(--clay)":"var(--green)"}">${nf(kc)} / ${nf(P.kc)}</b></div>
+    <div class="rr"><span>ცილა</span><b>${Math.round(sumP(c))} / ${P.pr} გ</b></div>`:""}
+    ${P.useWater?`<div class="rr"><span>წყალი</span><b>${c.water} / ${P.water} ჭიქა</b></div>`:""}
+    ${w?`<div class="rr"><span>წონა</span><b>${w.w.toFixed(1)} კგ</b></div>`:""}
+    <h2 style="font-size:15px;margin:18px 0 4px">მიზნები</h2>${hl||`<div class="empty">—</div>`}
+    ${P.useFood?`<h2 style="font-size:15px;margin:18px 0 4px">რა ვჭამე</h2>
+    ${c.foods&&c.foods.length?c.foods.map(f=>`<div class="rr"><span>${f.n} · ${f.g} გ</span><b>${nf(f.k)}</b></div>`).join(""):`<div class="empty">—</div>`}`:""}
+    <div style="height:12px"></div>`);
+}
+function renderWeightBlock(){
+  const last=weights.length?weights[weights.length-1].w:null;
+  $("#wStats").innerHTML=`<div class="res"><b>${last?last.toFixed(1):"—"}</b><span>ახლა</span></div>
+    <div class="res m2"><b>${last?(last-(weights[0]?weights[0].w:last)>0?"+":"")+(last-(weights[0]?weights[0].w:last)).toFixed(1):"—"}</b><span>დაწყებიდან</span></div>
+    <div class="res y2"><b>${last?Math.abs(last-P.gw).toFixed(1):"—"}</b><span>დარჩა</span></div>`;
+  const W=340,H=180,PD=20;
+  const vals=weights.map(x=>x.w).concat([P.gw]);
+  const lo=Math.min(...vals)-1, hi=Math.max(...vals)+1;
+  const y=v=>PD+(hi-v)/((hi-lo)||1)*(H-2*PD);
+  let s=`<line x1="0" y1="${y(P.gw)}" x2="${W}" y2="${y(P.gw)}" stroke="#C9A96A" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+    <text x="7" y="${y(P.gw)-6}" fill="#A98A4E" font-family="Roboto Mono,monospace" font-size="9">მიზანი ${P.gw}</text>`;
+  if(weights.length>1){const pts=weights.map((x,i)=>[PD+i/(weights.length-1)*(W-2*PD),y(x.w)]);
+    s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#3A5FA8" stroke-width="2.2" stroke-linejoin="round"/>`
+      +pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#3A5FA8"/>`).join("")}
+  else if(weights.length===1)s+=`<circle cx="${W/2}" cy="${y(weights[0].w)}" r="3.5" fill="#3A5FA8"/>`;
+  else s+=`<text x="${W/2}" y="${H/2}" fill="#9A9E96" font-family="Roboto Mono,monospace" font-size="10" text-anchor="middle">გრაფიკი ორი ჩანაწერიდან</text>`;
+  $("#chart").innerHTML=s;
+}
+$("#wSave").onclick=async()=>{const v=parseFloat($("#wIn").value); if(!v||v<30||v>300)return;
+  const i=weights.findIndex(x=>x.d===today); i>=0?weights[i].w=v:weights.push({d:today,w:v});
+  weights.sort((a,b)=>a.d<b.d?-1:1); $("#wIn").value=""; P.w=v;
+  await saveW(); await saveP(); renderWeightBlock(); renderRing(); renderProfile(); renderGoals(); toast("წონა ჩაწერილია")};
+
+/* ==================== PROFILE ==================== */
+function renderProfile(){
+  $("#pName").value=P.name;$("#pAge").value=P.age;$("#pSex").value=P.sex;
+  $("#pH").value=P.h;$("#pW").value=P.w;$("#pGW").value=P.gw;$("#pDL").value=P.deadline;
+  $("#pKc").value=P.kc;$("#pPr").value=P.pr;$("#pWa").value=P.water;$("#pSt").value=P.steps;
+  $("#pGoals").innerHTML=GOALS.map(([v,l])=>`<button class="opt ${(P.goals||[]).includes(v)?"on":""}" data-pg="${v}" style="margin-bottom:7px;width:100%"><span class="b"></span><span class="tx"><b>${l}</b></span></button>`).join("");
+  $$("[data-pg]").forEach(b=>b.onclick=async()=>{const v=b.dataset.pg;
+    if(!Array.isArray(P.goals))P.goals=[];
+    const i=P.goals.indexOf(v); i<0?P.goals.push(v):P.goals.splice(i,1);
+    if(!P.goals.length)P.goals=[v];
+    b.classList.toggle("on",P.goals.includes(v));
+    await saveP(); $("#pCalc").textContent=nf(recKc())+" კკალ"; renderHead(); renderGoals()});
+  $("#pCalc").textContent=nf(recKc())+" კკალ";
+  $("#swFood").classList.toggle("on",P.useFood);
+  $("#swWater").classList.toggle("on",P.useWater);
+  $("#c1w").value=P.w;
+  $("#aiState").textContent=(typeof window.storage!=="undefined"&&window.storage)?"მუშაობს Claude-ის შიგნით."
+    :aiKey?"გასაღები შენახულია — მუშაობს.":"საჭიროა API გასაღები.";
+  renderFavPick();
+}
+let fpc=1;
+function renderFavPick(){
+  $("#favCats").innerHTML=CATS.map((c,i)=>`<button data-fc="${i}" class="${i===fpc?"sel":""}">${c}</button>`).join("");
+  $$("[data-fc]").forEach(b=>b.onclick=()=>{fpc=+b.dataset.fc;renderFavPick()});
+  const l=FOOD.map((f,i)=>({f,i})).filter(({f})=>fpc===0||f[1]===fpc);
+  $("#favPick").innerHTML=l.map(({f,i})=>`<button class="opt ${favs.includes(i)?"on":""}" data-fp="${i}" style="margin-bottom:7px;width:100%">
+    <span class="b"></span><span class="tx"><b><span class="z z${zone(f)}"></span>${f[0]}</b><small>1 ${f[5]} · ${Math.round(f[2]*f[4]/100)} კკალ</small></span></button>`).join("");
+  $$("[data-fp]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.fp,k=favs.indexOf(i);
+    k<0?favs.push(i):favs.splice(k,1); b.classList.toggle("on"); await saveF(); renderFoodPage()});
+}
+function bindProfile(){
+  const F=[["pName","name","s"],["pAge","age","n"],["pSex","sex","s"],["pH","h","n"],["pW","w","f"],
+    ["pGW","gw","f"],["pDL","deadline","s"],["pKc","kc","n"],["pPr","pr","n"],["pWa","water","n"],["pSt","steps","n"]];
+  F.forEach(([id,k,t])=>{const el=$("#"+id);
+    el.onchange=async()=>{const v=el.value;
+      P[k]=t==="n"?(parseInt(v)||P[k]):t==="f"?(parseFloat(v)||P[k]):v;
+      await saveP();$("#pCalc").textContent=nf(recKc())+" კკალ";
+      renderHead();renderCd();renderKc();renderRing();renderWater();renderGoals();renderCal();renderWeightBlock();calc1()}});
+  $("#pApply").onclick=async()=>{P.kc=recKc();$("#pKc").value=P.kc;await saveP();renderKc();toast("სამიზნე: "+nf(P.kc)+" კკალ")};
+  $("#swFood").onclick=async()=>{P.useFood=!P.useFood;$("#swFood").classList.toggle("on",P.useFood);await saveP();
+    renderKc();renderTodayFood();renderRing();navShow()};
+  $("#swWater").onclick=async()=>{P.useWater=!P.useWater;$("#swWater").classList.toggle("on",P.useWater);await saveP();renderWater();renderRing()};
+  $("#reset").onclick=async()=>{if(!confirm("ყველაფერი წაიშლება და აპლიკაცია თავიდან დაიწყება. გავაგრძელო?"))return;
+    await DB.clear(); location.reload()};
+}
+function navShow(){$$("nav button").forEach(b=>{if(b.dataset.v==="food")b.style.display=P.useFood?"":"none"})}
+
+/* ==================== CALCULATORS ==================== */
+function calc1(){const s=+$("#c1s").value||0,w=+$("#c1w").value||P.w;
+  $("#c1o").textContent=nf(s*0.000375*w);$("#c1km").textContent=(s*0.00075).toFixed(1)}
+function calc2(){const d=+$("#c2d").value||1,k=+$("#c2k").value||0;
+  $("#c2w").textContent=(k*7700/d/7).toFixed(1);$("#c2r").textContent=(d*7/7700).toFixed(2)}
+["#c1s","#c1w"].forEach(s=>$(s).oninput=calc1);
+["#c2d","#c2k"].forEach(s=>$(s).oninput=calc2);
+
+/* ==================== AI ==================== */
+$("#aiKeySave").onclick=async()=>{aiKey=$("#aiKey").value.trim();await DB.set("aikey",aiKey);$("#aiKey").value="";renderProfile();toast("გასაღები შენახულია")};
+$("#aiPhotoBtn").onclick=()=>$("#aiPhoto").click();
+$("#aiPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>askAI(null,r.result);r.readAsDataURL(f)};
+$("#aiAsk").onclick=()=>{const t=$("#aiText").value.trim();if(t)askAI(t,null)};
+async function askAI(text,url){
+  $("#aiOut").innerHTML=`<div class="res" style="margin-top:12px"><b style="font-size:16px">…</b><span>ვაფასებ</span></div>`;
+  const sys='შენ ხარ კვების ანალიტიკოსი. შეაფასე ულუფის კალორია და ცილა. უპასუხე მხოლოდ JSON-ით: {"name":"ქართულად","grams":რიცხვი,"kcal":რიცხვი,"protein":რიცხვი}';
+  const content=[];
+  if(url){const m=url.match(/^data:(image\/\w+);base64,(.+)$/);
+    if(m)content.push({type:"image",source:{type:"base64",media_type:m[1],data:m[2]}});
+    content.push({type:"text",text:"რა არის ფოტოზე და რამდენი კალორიაა?"})}
+  else content.push({type:"text",text});
+  const H={"Content-Type":"application/json"};
+  if(aiKey){H["x-api-key"]=aiKey;H["anthropic-version"]="2023-06-01";H["anthropic-dangerous-direct-browser-access"]="true"}
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:H,
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:sys,messages:[{role:"user",content}]})});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json(), t=(d.content||[]).filter(x=>x.type==="text").map(x=>x.text).join("");
+    const j=JSON.parse(t.replace(/```json|```/g,"").trim());
+    $("#aiOut").innerHTML=`<div class="res y2" style="margin-top:12px"><b>${nf(j.kcal)}</b><span>კკალ · ${j.name} · ${j.grams} გ · ${Math.round(j.protein)} გ ცილა</span></div>
+      ${url?`<img src="${url}" style="max-width:100%;border-radius:14px;margin-top:11px;display:block">`:""}
+      <button class="btn au sm" id="aiAdd" style="width:100%;margin-top:11px">დღეს დამატება</button>`;
+    $("#aiAdd").onclick=async()=>{day.foods.push({n:j.name,g:j.grams,k:j.kcal,p:j.protein});
+      await saveD();renderTodayFood();renderKc();renderRing();renderFoodPage();toast(j.name+" დაემატა");go("today")};
+  }catch(e){
+    $("#aiOut").innerHTML=`<div class="res" style="margin-top:12px"><b style="font-size:15px;color:var(--clay)">ვერ მოხერხდა</b><span>${aiKey?"შეამოწმე გასაღები და ინტერნეტი":"საჭიროა API გასაღები"}</span></div>`}
+}
+
+
+/* ==================== ICONS ==================== */
+const IC={
+ push:'<path d="M3 17h18M6 17l4-6 5 1 4-4"/><circle cx="5" cy="9" r="2"/>',
+ squat:'<path d="M4 20h16M12 20v-5l-3-4 2-5"/><circle cx="12" cy="4" r="2"/><path d="M11 11l4 3v6"/>',
+ plank:'<path d="M3 18h18M5 18v-3M5 15l6-2 8-1"/><circle cx="20" cy="11" r="2"/>',
+ abs:'<path d="M3 19h18M6 19l3-6 6 2"/><circle cx="6" cy="11" r="2"/><path d="M15 15l3 4"/>',
+ pull:'<path d="M4 4h16M12 4v6"/><circle cx="12" cy="12" r="2"/><path d="M12 14v4l-2 2M12 18l2 2"/>',
+ bridge:'<path d="M3 20h18M6 20v-4M18 20v-6M6 16c4-5 8-5 12-2"/>',
+ lunge:'<path d="M4 20h16M9 20l3-8 5 8M12 12V6"/><circle cx="12" cy="4" r="2"/>',
+ legraise:'<path d="M3 18h9M12 18l7-8"/><circle cx="5" cy="14" r="2"/><path d="M7 16l5 2"/>',
+ burpee:'<path d="M12 3v4M8 5l4-2 4 2M4 20h16M7 20v-4l5-3 5 3v4"/>',
+ climb:'<path d="M3 19h18M6 19v-3l6-3 4 2"/><circle cx="18" cy="10" r="2"/><path d="M10 16l-3 3"/>',
+ run:'<circle cx="15" cy="4.5" r="2"/><path d="M13 8l-3 4 3 3v5M13 12l4 2M10 12L6 9"/>',
+ bike:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-7h5l4 7M9.5 10h6"/>',
+ swim:'<path d="M3 17c2-1.5 3.5-1.5 5.5 0s3.5 1.5 5.5 0 3.5-1.5 5.5 0M6 12l5-3 4 3"/><circle cx="17" cy="7" r="2"/>',
+ box:'<path d="M7 11V6a2 2 0 014 0M11 11V5a2 2 0 014 0v6M15 8a2 2 0 014 0v6a6 6 0 01-6 6h-2a6 6 0 01-6-6v-3a2 2 0 014 0"/>',
+ gym:'<path d="M4 9v6M7.5 6.5v11M16.5 6.5v11M20 9v6M7.5 12h9"/>',
+ stretch:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13l-4 7M12 13l4 7M7 9h10"/>',
+ walk:'<circle cx="13" cy="4.5" r="2"/><path d="M13 8l-2 5 3 3v4M11 13l-3 2M14 11l3 2"/>',
+ sleep:'<path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/>',
+ book:'<path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2z"/><path d="M8 8h7M8 12h7"/>',
+ med:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>',
+ lang:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 2.5 14 0 17M12 3.5c-2.5 2.5-2.5 14 0 17"/>',
+ check:'<path d="M4 12.5l5 5L20 6.5"/>',
+ cold:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+ ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+ dot:'<circle cx="12" cy="12" r="6"/>'};
+const svgIc=k=>`<svg viewBox="0 0 24 24">${IC[k]||IC.dot}</svg>`;
+const ICMAP={"აჯიმანია":"push","ჩაჯდომა":"squat","პლანკი":"plank","პრესი":"abs","აწევა ჯოხზე":"pull",
+ "ბურპი":"burpee","თოკზე ხტომა":"climb","სირბილი":"run","ველოსიპედი":"bike","ცურვა":"swim","კრივი":"box",
+ "დარბაზი":"gym","გაჭიმვა":"stretch","ფეხით სიარული":"walk","ძილი 7 საათი":"sleep","კითხვა":"book",
+ "მედიტაცია":"med","ინგლისური":"lang","დღის დაგეგმვა":"check","ცივი შხაპი":"cold",
+ "მენჯის აწევა":"bridge","გატეხილი ნაბიჯი":"lunge","ფეხის აწევა":"legraise","მთამსვლელი":"climb"};
+function hIcon(h){ if(h.kind==="quit"||h.cat==="quit")return svgIc("ban");
+  return svgIc(ICMAP[h.title]||"dot") }
+
+/* ==================== ANIMATED FIGURE ==================== */
+function fig(a,b,dur,ground,extra){
+  const an=(at,v1,v2)=>`<animate attributeName="${at}" values="${v1};${v2};${v1}" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.28 1;0.42 0 0.28 1"/>`;
+  const L=(p,q,w)=>`<line x1="${a[p][0]}" y1="${a[p][1]}" x2="${a[q][0]}" y2="${a[q][1]}" stroke-width="${w||6.5}">${an("x1",a[p][0],b[p][0])}${an("y1",a[p][1],b[p][1])}${an("x2",a[q][0],b[q][0])}${an("y2",a[q][1],b[q][1])}</line>`;
+  return `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="color:var(--lapis)">
+    ${ground?`<line x1="10" y1="${ground}" x2="190" y2="${ground}" stroke="currentColor" stroke-width="1.5" opacity=".3" stroke-dasharray="3 5"/>`:""}
+    ${extra||""}
+    <g stroke="currentColor" fill="none" stroke-linecap="round" opacity=".95">
+      ${L("N","P")}${L("P","K")}${L("K","A")}${L("N","E",5.5)}${L("E","W",5.5)}
+    </g>
+    <circle cx="${a.H[0]}" cy="${a.H[1]}" r="10.5" fill="currentColor">${an("cx",a.H[0],b.H[0])}${an("cy",a.H[1],b.H[1])}</circle></svg>`;
+}
+const BAR='<line x1="52" y1="20" x2="148" y2="20" stroke="currentColor" stroke-width="4" opacity=".55" stroke-linecap="round"/>';
+
+/* ==================== EXERCISE LIBRARY ==================== */
+const EXCATS=["ყველა","სხეულის წონა","პრესი","ფეხები","ზურგი და მკერდი","კარდიო"];
+const EXDB=[
+{n:"აჯიმანია",c:1,lvl:2,m:["მკერდი","ტრიცეფსი","მხრები","პრესი"],d:1.6,g:133,
+ a:{H:[52,80],N:[66,86],P:[116,102],K:[150,113],A:[178,122],E:[66,108],W:[66,130]},
+ b:{H:[52,104],N:[66,110],P:[116,116],K:[150,121],A:[178,126],E:[44,120],W:[66,130]},
+ st:["ხელები მხრებზე ოდნავ განიერად, თითები წინ მიმართული.","სხეული სწორი ხაზია კისრიდან ქუსლამდე — მუცელი და დუნდულები დაჭიმე.","ჩადი ნელა, სამ წამში, სანამ მკერდი იატაკს თითქმის შეეხება.","იდაყვები სხეულთან 45 გრადუსზე, არა გვერდებზე გაშლილი.","ამოდი აფეთქებით, ბოლოში იდაყვი სრულად გაშალე."],
+ mi:["წელი ჩავარდნილია — ეს ზურგს ტვირთავს. მუცელი დაჭიმე.","დუნდულები ზემოთ აწეული — სხეული სწორ ხაზზე უნდა იყოს.","ჩასვლა ნახევრამდე. სრული ამპლიტუდა უფრო ღირს, ვიდრე რაოდენობა.","იდაყვები 90 გრადუსზე გაშლილი — მხრის სახსარს აზიანებს."],
+ ds:"3 სეტი × მაქსიმუმამდე. თუ 5-ზე ნაკლები გამოდის, ხელები საწოლზე დააყრდნე."},
+{n:"ჩაჯდომა",c:3,lvl:1,m:["ბარძაყი","დუნდულები","პრესი"],d:1.8,g:140,
+ a:{H:[74,26],N:[74,44],P:[74,82],K:[76,112],A:[76,138],E:[76,64],W:[78,82]},
+ b:{H:[62,54],N:[66,70],P:[56,100],K:[92,112],A:[78,138],E:[86,74],W:[106,72]},
+ st:["ფეხები მხრის სიგანეზე, წვერები ოდნავ გარეთ.","მენჯი უკან წაიღე, თითქოს სკამზე ჯდები.","მუხლები ფეხის წვერების მიმართულებით მიდის, არა შიგნით.","ჩადი სანამ ბარძაყი იატაკის პარალელური გახდება.","ქუსლზე დაყრდნობით ამოდი, მუხლები ბოლომდე გაშალე."],
+ mi:["ქუსლი იატაკს სცილდება — წონა წვერებზე გადადის.","მუხლები შიგნით ეცემა.","ზურგი მრგვალდება — მკერდი წინ და მაღლა.","ჩასვლა ძალიან მცირეა."],
+ ds:"3 სეტი × 15–25. მარტივი რომ გახდეს, ხელში წონა აიღე."},
+{n:"პლანკი",c:2,lvl:1,m:["პრესი","წელი","მხრები"],d:2.6,g:133,
+ a:{H:[54,98],N:[68,104],P:[118,112],K:[150,120],A:[178,128],E:[68,124],W:[46,128]},
+ b:{H:[54,101],N:[68,107],P:[118,114],K:[150,121],A:[178,129],E:[68,126],W:[46,129]},
+ st:["იდაყვები მხრების ზუსტად ქვეშ, წინამხრები იატაკზე.","სხეული სწორი ხაზია — კისერი, მენჯი, ქუსლი ერთ დონეზე.","მუცელი შეიკუმშე, თითქოს დარტყმას ელოდები.","დუნდულები დაჭიმე — ეს წელს იცავს.","სუნთქვა არ შეაჩერო, ისუნთქე თანაბრად."],
+ mi:["წელი ჩავარდნილია — ყველაზე ხშირი და ყველაზე მავნე შეცდომა.","მენჯი ზემოთ აწეული — ტვირთი პრესს სცილდება.","თავი ქვემოთ ჩავარდნილი ან ზემოთ აწეული.","სუნთქვის შეკავება."],
+ ds:"3 სეტი × 30–60 წამი. სჯობს 30 წამი სწორად, ვიდრე 90 ჩავარდნილი წელით."},
+{n:"პრესი",c:2,lvl:1,m:["პრესი"],d:1.5,g:130,
+ a:{H:[46,98],N:[60,102],P:[110,116],K:[142,88],A:[168,120],E:[52,90],W:[46,84]},
+ b:{H:[68,72],N:[78,84],P:[110,116],K:[142,88],A:[168,120],E:[70,68],W:[62,64]},
+ st:["ზურგზე იწექი, მუხლები მოხრილი, ტერფები იატაკზე.","ხელები საფეთქლებთან, არა კისრის უკან.","მუცლის კუნთით აწიე მხრები იატაკიდან.","ზედა წერტილში ერთი წამით შეჩერდი.","ჩადი ნელა, ბოლომდე არ დაისვენო."],
+ mi:["ხელებით კისერზე წევა — კისრის ტკივილის მთავარი მიზეზი.","სწრაფი, ინერციული მოძრაობა.","წელის იატაკიდან მოწყვეტა.","ამპლიტუდა ძალიან დიდი — ეს ბარძაყს ატვირთავს, არა პრესს."],
+ ds:"3 სეტი × 15–25, ნელი ტემპით."},
+{n:"აწევა ჯოხზე",c:4,lvl:3,m:["ზურგი","ბიცეფსი","წინამხარი"],d:2.0,g:0,x:BAR,
+ a:{H:[100,64],N:[100,78],P:[100,112],K:[106,140],A:[90,146],E:[100,49],W:[100,22]},
+ b:{H:[100,40],N:[100,54],P:[100,88],K:[106,116],A:[90,122],E:[86,38],W:[100,22]},
+ st:["დაიჭირე ჯოხი მხრებზე განიერად, ხელისგულები წინ.","დაკიდებულ მდგომარეობაში მხრები ჩამოწიე ქვემოთ.","იდაყვები ქვემოთ და უკან წაიღე, ნიკაპი ჯოხს მიაახლოვე.","ზედა წერტილში ერთი წამი შეჩერდი.","ჩადი კონტროლით, სამ წამში."],
+ mi:["სხეულის რხევა და ინერციით აწევა.","ნახევრამდე ჩასვლა — ხელი ბოლომდე უნდა გაიშალოს.","მხრები ყურებთან აწეული.","ძალიან განიერი ხელი — ამპლიტუდა მცირდება."],
+ ds:"3 სეტი × მაქსიმუმამდე. თუ ჯერ ვერ აწევ, დაიწყე რეზინით ან ნეგატიური გამეორებით."},
+{n:"მენჯის აწევა",c:3,lvl:1,m:["დუნდულები","ბარძაყის უკანა","წელი"],d:1.7,g:132,
+ a:{H:[44,112],N:[58,114],P:[108,124],K:[140,98],A:[164,128],E:[58,126],W:[42,128]},
+ b:{H:[44,112],N:[58,114],P:[108,100],K:[140,94],A:[164,128],E:[58,126],W:[42,128]},
+ st:["ზურგზე იწექი, მუხლები მოხრილი, ქუსლები დუნდულებთან ახლოს.","ხელები სხეულის გვერდით, იატაკზე.","ქუსლზე დაჭერით ასწიე მენჯი ზემოთ.","ზედა წერტილში დუნდულები მაქსიმალურად შეიკუმშე, 2 წამი.","ჩადი ნელა, იატაკს ბოლომდე არ შეეხო."],
+ mi:["წელით აწევა დუნდულების ნაცვლად.","ზედა წერტილში წელის გადაჭარბებული მოხრა.","ქუსლები ძალიან შორსაა — მაშინ ბარძაყი მუშაობს."],
+ ds:"3 სეტი × 15–20, ზედა წერტილში პაუზით."},
+{n:"გატეხილი ნაბიჯი",c:3,lvl:2,m:["ბარძაყი","დუნდულები","წონასწორობა"],d:2.0,g:140,
+ a:{H:[92,26],N:[92,44],P:[92,82],K:[92,112],A:[92,138],E:[92,64],W:[92,82]},
+ b:{H:[92,44],N:[92,62],P:[92,98],K:[130,112],A:[130,138],E:[92,80],W:[92,98]},
+ st:["დიდი ნაბიჯი წინ, ტანი სწორი.","ჩადი სანამ ორივე მუხლი 90 გრადუსს მიაღწევს.","წინა მუხლი ტერფს არ უნდა გასცდეს.","უკანა მუხლი იატაკს თითქმის შეეხოს.","წინა ქუსლზე დაყრდნობით დაბრუნდი."],
+ mi:["ტანის წინ დახრა.","ნაბიჯი ძალიან მოკლეა — მუხლი გადატვირთულია.","წონასწორობის დაკარგვა — მაშინ ნაბიჯი განიერად გადადგი."],
+ ds:"3 სეტი × 10–12 თითო ფეხზე."},
+{n:"ფეხის აწევა",c:2,lvl:2,m:["ქვედა პრესი","მენჯის მომხრელი"],d:1.9,g:128,
+ a:{H:[36,108],N:[52,112],P:[102,120],K:[140,122],A:[172,124],E:[44,122],W:[34,124]},
+ b:{H:[36,108],N:[52,112],P:[102,120],K:[128,88],A:[140,58],E:[44,122],W:[34,124]},
+ st:["ზურგზე იწექი, ხელები სხეულის გვერდით ან დუნდულების ქვეშ.","წელი იატაკს მიაჭირე — ეს მთელი სავარჯიშოს საფუძველია.","ფეხები სწორი ან ოდნავ მოხრილი, ასწიე 90 გრადუსამდე.","ჩამოწიე ნელა, სამ წამში.","იატაკს ბოლომდე არ შეეხო — დაძაბულობა შეინარჩუნე."],
+ mi:["წელი იატაკს სცილდება — შეამცირე ამპლიტუდა.","სწრაფი ჩამოშვება ინერციით.","კისრის დაძაბვა."],
+ ds:"3 სეტი × 12–18. თუ წელი სცილდება, მუხლები მოხარე."},
+{n:"ბურპი",c:5,lvl:3,m:["სრული სხეული","გულ-სისხლძარღვთა"],d:1.4,g:133,
+ a:{H:[54,104],N:[68,110],P:[118,116],K:[150,121],A:[178,126],E:[52,120],W:[68,130]},
+ b:{H:[96,26],N:[96,44],P:[96,80],K:[98,106],A:[98,126],E:[92,26],W:[92,10]},
+ st:["ჩაჯექი და ხელები იატაკზე დადე.","ფეხები უკან გადააგდე პლანკის პოზაში.","გააკეთე ერთი აჯიმანია (სურვილისამებრ).","ფეხები უკან მოიზიდე ხელებთან.","ახტი ზემოთ, ხელები თავზე."],
+ mi:["პლანკის ფაზაში წელი ჩავარდნილია.","დაშვება მთელი ტერფით — ქუსლზე დარტყმა მუხლს ტვირთავს.","ტემპის დაკარგვა — ბურპი უწყვეტი უნდა იყოს."],
+ ds:"4 წრე × 10, წრეებს შორის 60 წამი. კარგი კარდიო შემცვლელია."},
+{n:"მთამსვლელი",c:5,lvl:2,m:["პრესი","მხრები","კარდიო"],d:0.9,g:133,
+ a:{H:[52,88],N:[66,94],P:[116,108],K:[150,116],A:[178,124],E:[66,112],W:[66,130]},
+ b:{H:[52,88],N:[66,94],P:[116,108],K:[96,116],A:[80,124],E:[66,112],W:[66,130]},
+ st:["დაიწყე პლანკის პოზიდან, ხელები მხრების ქვეშ.","მენჯი ერთ დონეზე დაიჭირე — არ ახტუნო.","მუხლი მკერდისკენ მოიზიდე.","სწრაფად შეცვალე ფეხი.","ტემპი ისეთი, რომ ტექნიკა არ დაიკარგოს."],
+ mi:["მენჯი ზემოთ ხტება.","ხელები მხრებს წინ არის.","ფეხის ტერფი იატაკს ეხება."],
+ ds:"4 სეტი × 30 წამი, დასვენება 30 წამი."}];
+
+/* ==================== TRAINING STYLES ==================== */
+const STYLES=[
+{k:"home",n:"სახლის ვარჯიში",b:"აღჭურვილობის გარეშე",days:[0,2,4],
+ d:"სრულიად სხეულის წონაზე. საუკეთესო დასაწყისია და არასტანდარტულ გრაფიკს ყველაზე კარგად ერგება — 20 წუთი და არავითარი დარბაზი.",
+ ex:["აჯიმანია","ჩაჯდომა","პლანკი","პრესი"]},
+{k:"full",n:"სრული სხეული",b:"3× კვირაში",days:[0,2,4],
+ d:"ყოველ ვარჯიშზე მთელი სხეული. დეფიციტში ეს ყველაზე ეფექტური სქემაა — თითოეული კუნთი კვირაში სამჯერ იღებს სიგნალს, რომ საჭიროა.",
+ ex:["ჩაჯდომა","აჯიმანია","აწევა ჯოხზე","პლანკი"]},
+{k:"ul",n:"ზედა და ქვედა",b:"4× კვირაში",days:[0,1,3,4],
+ d:"ორი დღე ზედა სხეული, ორი ქვედა. მეტი მოცულობა თითო კუნთზე. მოითხოვს სტაბილურ გრაფიკს — ღამის ცვლების დროს რთულია.",
+ ex:["აწევა ჯოხზე","აჯიმანია","ჩაჯდომა","გატეხილი ნაბიჯი","მენჯის აწევა"]},
+{k:"str",n:"ძალა",b:"დაბალი გამეორება",days:[0,2,4],
+ d:"მძიმე წონა, 4–6 გამეორება, გრძელი დასვენება. კუნთს დეფიციტში ყველაზე კარგად ინარჩუნებს, მაგრამ ტექნიკას მკაცრად ითხოვს — ტრენერის გარეშე არ დაიწყო.",
+ ex:["ჩაჯდომა","აწევა ჯოხზე","აჯიმანია"]},
+{k:"circ",n:"წრიული",b:"მაღალი პულსი",days:[0,1,3,5],
+ d:"სავარჯიშოები ერთმანეთის მიყოლებით, მოკლე დასვენებით. მეტ კალორიას წვავს ერთეულ დროში, სამაგიეროდ ნაკლებად აშენებს ძალას.",
+ ex:["ბურპი","მთამსვლელი","ჩაჯდომა","პლანკი"]}];
+
+const RULES=`<b>გახურება ყოველთვის.</b> 5 წუთი — სახსრების რგოლები, ადგილზე სიარული, მსუბუქი ბიძგები. ცივ კუნთზე ვარჯიში ტრავმის ყველაზე ხშირი მიზეზია.<br><br>
+<b>დასვენება სეტებს შორის.</b> ძალაზე 2–3 წუთი, ჰიპერტროფიაზე 60–90 წამი, წრიულზე 20–30 წამი.<br><br>
+<b>პროგრესია აუცილებელია.</b> თუ თვეში წონა ან გამეორება არ იზრდება, სხეულს ადაპტაციის მიზეზი არ აქვს. ჩაინიშნე ყოველი ვარჯიში.<br><br>
+<b>ტკივილი და დისკომფორტი სხვადასხვაა.</b> კუნთის წვა ნორმაა. სახსრის მკვეთრი ტკივილი — გაჩერების სიგნალი.<br><br>
+<b>დეფიციტში ნაკლები მოცულობა.</b> როცა კალორიას იკლებ, აღდგენა ნელია. სჯობს 3 ხარისხიანი ვარჯიში, ვიდრე 6 დაღლილი.`;
+
+/* ==================== TRAINING PAGE ==================== */
+let exCat=0;
+function renderTrain(){
+  $("#styleList").innerHTML=STYLES.map(st=>`<div class="g stylecard ${P.style===st.k?"on":""}" data-st="${st.k}">
+    <div class="sthead"><span class="tic">${svgIc(st.k==="circ"?"burpee":st.k==="home"?"push":st.k==="str"?"gym":st.k==="ul"?"pull":"squat")}</span>
+      <b>${st.n}</b><span class="stbadge">${st.b}</span></div>
+    <div class="stdesc">${st.d}</div>
+    <div class="stdays">${["ორ","სა","ოთ","ხუ","პა","შა","კვ"].map((d,i)=>`<i class="${st.days.includes(i)?"on":""}">${d}</i>`).join("")}</div>
+  </div>`).join("");
+  $$("[data-st]").forEach(e=>e.onclick=()=>applyStyle(e.dataset.st));
+
+  $("#exCats").innerHTML=EXCATS.map((c,i)=>`<button data-ec="${i}" class="${i===exCat?"sel":""}">${c}</button>`).join("");
+  $$("[data-ec]").forEach(b=>b.onclick=()=>{exCat=+b.dataset.ec;renderTrain()});
+  const list=EXDB.filter(e=>exCat===0||e.c===exCat);
+  $("#exCnt").textContent=list.length+" სავარჯიშო";
+  $("#exGrid").innerHTML=list.map(e=>`<button class="g excard" data-ex2="${e.n}">
+    <span class="exfig">${fig(e.a,e.b,e.d,e.g,e.x)}</span>
+    <span class="exmeta"><b>${e.n}</b><small>${e.m[0]}<span class="lvl">${[1,2,3].map(i=>`<i class="${i<=e.lvl?"on":""}"></i>`).join("")}</span></small></span></button>`).join("");
+  $$("[data-ex2]").forEach(b=>b.onclick=()=>exSheet(b.dataset.ex2));
+  $("#rulesBox").innerHTML=RULES;
+}
+function exSheet(name){
+  const e=EXDB.find(x=>x.n===name); if(!e)return;
+  const inPlan=habits.some(h=>h.title===e.n);
+  sheet(`<h3>${e.n}</h3><div class="sub">${["","სხეულის წონა","პრესი","ფეხები","ზურგი და მკერდი","კარდიო"][e.c]} · სირთულე ${e.lvl}/3</div>
+    <div class="figbox">${fig(e.a,e.b,e.d,e.g,e.x)}</div>
+    <div class="musc">${e.m.map(m=>`<span>${m}</span>`).join("")}</div>
+    <h2 style="font-size:15px;margin:4px 0 11px">ტექნიკა</h2>
+    <ol class="steps">${e.st.map(x=>`<li>${x}</li>`).join("")}</ol>
+    <h2 style="font-size:15px;margin:10px 0 11px">ხშირი შეცდომები</h2>
+    <ul class="mist">${e.mi.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="warn mid"><b>რამდენი:</b> ${e.ds}</div>
+    <button class="btn au" id="exAdd" style="margin-top:6px">${inPlan?"უკვე მიზნებშია":"მიზნებში დამატება"}</button>
+    <div style="height:10px"></div>`);
+  $("#exAdd").onclick=async()=>{
+    if(habits.some(h=>h.title===e.n)){closeSheet();go("goals");return}
+    const base=e.c===2&&e.n==="პლანკი"?45:e.c===5?30:12;
+    habits.push({id:uid(),title:e.n,kind:e.n==="პლანკი"||e.c===5?"time":"count",
+      unit:e.n==="პლანკი"||e.c===5?"წამი":"განმეორება",icon:"◆",met:e.c===5?8:5,cat:"ex",
+      base,prog:{on:true,step:Math.max(2,Math.round(base*0.2)),every:7,max:base*3},days:[],start:ds()});
+    await saveH();closeSheet();renderHabits();renderGoals();renderRing();toast(e.n+" დაემატა მიზნებში")};
+}
+async function applyStyle(k){
+  const st=STYLES.find(x=>x.k===k); if(!st)return;
+  if(!confirm("„"+st.n+"“ ჩაანაცვლებს არსებულ ვარჯიშებს. ჩვევები არ შეიცვლება. გავაგრძელო?"))return;
+  habits=habits.filter(h=>h.cat!=="ex");
+  st.ex.forEach(n=>{const e=EXDB.find(x=>x.n===n)||EX.find(x=>x[0]===n);
+    if(e&&e.n){const base=e.n==="პლანკი"?45:e.c===5?30:12;
+      habits.push({id:uid(),title:e.n,kind:e.n==="პლანკი"||e.c===5?"time":"count",
+        unit:e.n==="პლანკი"||e.c===5?"წამი":"განმეორება",icon:"◆",met:e.c===5?8:5,cat:"ex",
+        base,prog:{on:true,step:Math.max(2,Math.round(base*0.2)),every:7,max:base*3},days:st.days,start:ds()})}
+    else if(e){habits.push({id:uid(),title:e[0],kind:e[1],unit:e[2],icon:e[5],met:e[4],cat:"ex",
+      base:e[3],prog:{on:false,step:1,every:7,max:e[3]*2},days:st.days,start:ds()})}});
+  P.style=k; await saveP(); await saveH();
+  renderTrain();renderHabits();renderGoals();renderRing();toast(st.n+" გააქტიურდა");
+}
+
+/* ==================== THEME ==================== */
+const mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+function applyTheme(){
+  const t=P.theme||"auto";
+  const dark = t==="dark" || (t==="auto" && mq && mq.matches);
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute("content",dark?"#171A21":"#EDECE7");
+  $$("[data-th]").forEach(b=>b.classList.toggle("sel",b.dataset.th===t));
+}
+if(mq&&mq.addEventListener)mq.addEventListener("change",()=>{if((P.theme||"auto")==="auto")applyTheme()});
+$$("[data-th]").forEach(b=>b.onclick=async()=>{P.theme=b.dataset.th;await saveP();applyTheme()});
+
+/* ==================== BACKUP ==================== */
+const VERSION="1.1";
+async function exportAll(){
+  try{
+    const o={app:"GEGMA",v:VERSION,at:new Date().toISOString(),data:{}};
+    for(const k of await DB.keys()) o.data[k]=await DB.get(k);
+    const b=new Blob([JSON.stringify(o,null,1)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(b); a.download="gegma-"+ds()+".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    toast("ასლი შენახულია");
+  }catch(e){toast("ვერ მოხერხდა")}
+}
+function initOffline(){
+  const t=$("#offTag"); if(!t)return;
+  if(!("serviceWorker" in navigator)||location.protocol==="file:"){t.textContent="მიუწვდომელია";return}
+  navigator.serviceWorker.register("sw.js")
+    .then(()=>{t.textContent=navigator.serviceWorker.controller?"ჩართულია":"მზადდება…";
+      if(!navigator.serviceWorker.controller)
+        navigator.serviceWorker.ready.then(()=>{t.textContent="ჩართულია"});})
+    .catch(()=>{t.textContent="მიუწვდომელია"});
+}
+function bindBackup(){
+  const eb=$("#expBtn"); if(!eb)return;
+  eb.onclick=exportAll;
+  $("#impBtn").onclick=()=>$("#impFile").click();
+  $("#impFile").onchange=e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=async()=>{
+      try{
+        const o=JSON.parse(r.result);
+        if(!o||!o.data||typeof o.data!=="object")throw new Error("bad");
+        if(!confirm("აღდგენა ჩაანაცვლებს ამ ტელეფონზე არსებულ ყველა ჩანაწერს. გავაგრძელო?")){e.target.value="";return}
+        for(const k in o.data) await DB.set(k,o.data[k]);
+        toast("აღდგენილია"); setTimeout(()=>location.reload(),700);
+      }catch(err){toast("ფაილი ვერ წაიკითხა")}
+      e.target.value="";
+    };
+    r.readAsText(f);
+  };
+  $("#verTag").textContent=VERSION;
+  initOffline();
+}
+
+/* ==================== SHEET / NAV ==================== */
+function sheet(h){$("#sheet").innerHTML='<div class="grab"></div>'+h;$("#sheet").classList.add("on");$("#scrim").classList.add("on")}
+function closeSheet(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")}
+$("#scrim").onclick=closeSheet;
+function go(v){$$("nav button").forEach(b=>b.classList.toggle("sel",b.dataset.v===v));
+  $$("section").forEach(s=>s.classList.remove("sel"));
+  const el=$("#v-"+v); el.classList.remove("sel"); void el.offsetWidth; el.classList.add("sel");
+  window.scrollTo(0,0);
+  if(v==="food")renderFoodPage(); if(v==="goals")renderGoals(); if(v==="train")renderTrain();
+  if(v==="cal"){renderCal();renderWeightBlock()} if(v==="me")renderProfile()}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("#goFood").onclick=()=>go("food");
+$("#avatar").onclick=()=>go("me");
+
+/* ==================== BOOT ==================== */
+function startApp(){
+  $("#app").style.display="";$("#nav").style.display="";
+  navShow(); renderHead(); renderCd(); renderKc(); renderHabits(); renderWater();
+  renderTodayFood(); renderRing(); renderFoodPage(); renderGoals(); renderCal();
+  renderWeightBlock(); renderProfile(); bindProfile(); renderTrain(); applyTheme(); bindBackup(); calc1(); calc2();
+  setInterval(renderCd,60000);
+}
+(async()=>{
+  await loadAll();
+  applyTheme();
+  if(!P.onboarded){$("#ob").classList.add("on");obRender()}
+  else startApp();
+})();
+</script>
+</body>
+</html>
