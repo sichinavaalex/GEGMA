@@ -1,5 +1,5 @@
 /* GEGMA offline cache */
-const V = "gegma-v1";
+const V = "gegma-v2";
 const CORE = ["./", "./index.html", "./icon.png"];
 
 self.addEventListener("install", e => {

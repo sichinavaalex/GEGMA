@@ -2,7 +2,7 @@
 <html lang="ka">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>GEGMA</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -35,15 +35,17 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--paper)}
 body{margin:0;color:var(--ink);font-family:var(--geo);font-size:15px;line-height:1.5;
+  touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;
   background:var(--paper);padding-bottom:86px;overscroll-behavior-y:none;min-height:100vh;
   -webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(90% 50% at 15% -6%,rgba(58,95,168,.055),transparent 62%),
    radial-gradient(70% 40% at 100% 4%,rgba(201,169,106,.075),transparent 58%)}
 .wrap{max-width:640px;margin:0 auto;padding:0 15px}
-button,input,select,textarea{font-family:inherit;color:inherit;font-size:15px}
+button{font-family:inherit;color:inherit;font-size:15px;touch-action:manipulation}
+input,select,textarea{font-family:inherit;color:inherit;font-size:16px}
 input,select{background:var(--white);border:1px solid var(--line);border-radius:11px;
-  padding:12px 13px;width:100%;transition:.1s;box-shadow:var(--sh1)}
+  padding:12px 13px;width:100%;transition:.1s;box-shadow:var(--sh1);font-size:16px}
 input:focus,select:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapist2)}
 input[type=number]{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums}
 ::placeholder{color:var(--dim3)}
@@ -1589,6 +1591,15 @@ function go(v){$$("nav button").forEach(b=>b.classList.toggle("sel",b.dataset.v=
 $$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $("#goFood").onclick=()=>go("food");
 $("#avatar").onclick=()=>go("me");
+
+/* ==================== ZOOM LOCK ==================== */
+["gesturestart","gesturechange","gestureend"].forEach(ev=>
+  document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+window.addEventListener("orientationchange",()=>{
+  const v=document.querySelector('meta[name="viewport"]');
+  if(v)v.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover");
+});
+document.addEventListener("focusout",()=>{ window.scrollTo(window.scrollX,window.scrollY) });
 
 /* ==================== BOOT ==================== */
 function startApp(){
